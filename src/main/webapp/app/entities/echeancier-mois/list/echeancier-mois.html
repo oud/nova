@@ -1,0 +1,170 @@
+<div>
+  <h2 id="page-heading" data-cy="EcheancierMoisHeading">
+    <span jhiTranslate="novaApp.echeancierMois.home.title">Echeancier Mois</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.echeancierMois.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-echeancier-mois"
+        [routerLink]="['/echeancier-mois/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.echeancierMois.home.createLabel">Create a new Echeancier Mois</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (echeancierMois().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.echeancierMois.home.notFound">No Echeancier Mois found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mois">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMois.mois">Mois</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creancesVisiblesRecouvrees">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMois.creancesVisiblesRecouvrees">Creances Visibles Recouvrees</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cdStatutActuel">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMois.cdStatutActuel">Cd Statut Actuel</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMois.userMaj">User Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMois.timeMaj">Time Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMois.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="echeancier.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMois.echeancier">Echeancier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (echeancierMois of echeancierMois(); track trackId(echeancierMois)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/echeancier-mois', echeancierMois.id, 'view']">{{ echeancierMois.id }}</a>
+              </td>
+              <td>{{ echeancierMois.mois | formatMediumDate }}</td>
+              <td>{{ echeancierMois.creancesVisiblesRecouvrees }}</td>
+              <td [jhiTranslate]="'novaApp.StatutEcheancierMois.' + (echeancierMois.cdStatutActuel ?? 'null')">
+                {{
+                  { null: '', ACTIF: 'ACTIF', SUSPENDU: 'SUSPENDU', PASSAGE_REC_FORCE: 'PASSAGE_REC_FORCE' }[
+                    echeancierMois.cdStatutActuel ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ echeancierMois.userMaj }}</td>
+              <td>{{ echeancierMois.timeMaj }}</td>
+              <td>{{ echeancierMois.numMaj }}</td>
+              <td>
+                @if (echeancierMois.echeancier) {
+                  <div>
+                    <a [routerLink]="['/echeancier', echeancierMois.echeancier.id, 'view']">{{ echeancierMois.echeancier.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/echeancier-mois', echeancierMois.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/echeancier-mois', echeancierMois.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(echeancierMois)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (echeancierMois().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

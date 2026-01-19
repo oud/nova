@@ -1,0 +1,66 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (echeancierMois(); as echeancierMoisRef) {
+      <div>
+        <h2 data-cy="echeancierMoisDetailsHeading"><span jhiTranslate="novaApp.echeancierMois.detail.title">Echeancier Mois</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ echeancierMoisRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancierMois.mois">Mois</span></dt>
+          <dd>
+            <span>{{ echeancierMoisRef.mois | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancierMois.creancesVisiblesRecouvrees">Creances Visibles Recouvrees</span></dt>
+          <dd>
+            <span>{{ echeancierMoisRef.creancesVisiblesRecouvrees }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancierMois.cdStatutActuel">Cd Statut Actuel</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.StatutEcheancierMois.' + (echeancierMoisRef.cdStatutActuel ?? 'null')">{{
+              { null: '', ACTIF: 'ACTIF', SUSPENDU: 'SUSPENDU', PASSAGE_REC_FORCE: 'PASSAGE_REC_FORCE' }[
+                echeancierMoisRef.cdStatutActuel ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancierMois.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ echeancierMoisRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancierMois.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ echeancierMoisRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancierMois.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ echeancierMoisRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancierMois.echeancier">Echeancier</span></dt>
+          <dd>
+            @if (echeancierMois()!.echeancier) {
+              <div>
+                <a [routerLink]="['/echeancier', echeancierMois()!.echeancier?.id, 'view']">{{ echeancierMoisRef.echeancier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/echeancier-mois', echeancierMoisRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

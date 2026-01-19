@@ -1,0 +1,79 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095817"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "montantRAV",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "montantPenalite",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "montantRFG",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "codeMotif",
+      "fieldType": "MotifDette",
+      "fieldValues": "NOUVEAU_TE,PA_VERSEE,FIN_DE_PA_ENF,INSOLVABILITE,REGUL_CPT,DEFAUT_PAI,MODIF_SOLVA,DECES_ENF,DECES_CRE,CHGT_SITFAM,CHGT_SITENF,PENALITE_PROC,ANN_PENALITE,AUCUN,CONSTAT_SOLVA,TE_RETROACTIF,MAINT_DEF_AMIAB,DEF_AVANT_IF,SIGNALT_IMPAYES,AUTRE_MOTIF,PENALITE_SEULE,AJOUT_ENFANT"
+    },
+    {
+      "fieldName": "typeRemboursement",
+      "fieldType": "TypeRemboursement",
+      "fieldValues": "INTEGRAL,MENSUEL,HORS_DECRET"
+    },
+    {
+      "fieldName": "codeMotifHorsDecret",
+      "fieldType": "CodeMotifHorsDecret",
+      "fieldValues": "MOTIF_1,MOTIF_2,MOTIF_3"
+    },
+    {
+      "fieldName": "premierVersement",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "detteSupBMAF",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "timeCreationEcheancier",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Echeancier",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "penalite",
+      "relationshipName": "penalite",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "etudeSolvabilite",
+      "relationshipName": "etude",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

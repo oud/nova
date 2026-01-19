@@ -1,0 +1,39 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095821"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "typeCreance",
+      "fieldType": "TypeCreance",
+      "fieldValues": "RTC,ITC,IPE,RPE,RSF,RAP,RFJ,RFI,RDI,RFG"
+    },
+    {
+      "fieldName": "montantRecouvreInitial",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    }
+  ],
+  "name": "EtatDetteCreance",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "echeancier",
+      "relationshipName": "echeancier",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

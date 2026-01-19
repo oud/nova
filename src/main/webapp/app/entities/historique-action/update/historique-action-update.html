@@ -1,0 +1,158 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-historique-action-heading"
+        data-cy="HistoriqueActionCreateUpdateHeading"
+        jhiTranslate="novaApp.historiqueAction.home.createOrEditLabel"
+      >
+        Create or edit a Historique Action
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.historiqueAction.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_codeOrga" jhiTranslate="novaApp.historiqueAction.codeOrga">Code Orga</label>
+          <input type="text" class="form-control" name="codeOrga" id="field_codeOrga" data-cy="codeOrga" formControlName="codeOrga" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_libelle" jhiTranslate="novaApp.historiqueAction.libelle">Libelle</label>
+          <input type="text" class="form-control" name="libelle" id="field_libelle" data-cy="libelle" formControlName="libelle" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_detail" jhiTranslate="novaApp.historiqueAction.detail">Detail</label>
+          <input type="text" class="form-control" name="detail" id="field_detail" data-cy="detail" formControlName="detail" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_valeurAv" jhiTranslate="novaApp.historiqueAction.valeurAv">Valeur Av</label>
+          <input type="text" class="form-control" name="valeurAv" id="field_valeurAv" data-cy="valeurAv" formControlName="valeurAv" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_valeurAp" jhiTranslate="novaApp.historiqueAction.valeurAp">Valeur Ap</label>
+          <input type="text" class="form-control" name="valeurAp" id="field_valeurAp" data-cy="valeurAp" formControlName="valeurAp" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_date" jhiTranslate="novaApp.historiqueAction.date">Date</label>
+          <input type="time" class="form-control" name="date" id="field_date" data-cy="date" formControlName="date" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_origine" jhiTranslate="novaApp.historiqueAction.origine">Origine</label>
+          <select class="form-control" name="origine" formControlName="origine" id="field_origine" data-cy="origine">
+            <option [ngValue]="null">{{ 'novaApp.OrigineAction.null' | translate }}</option>
+            @for (origineAction of origineActionValues; track $index) {
+              <option [value]="origineAction">{{ 'novaApp.OrigineAction.' + origineAction | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cdAgent" jhiTranslate="novaApp.historiqueAction.cdAgent">Cd Agent</label>
+          <input type="text" class="form-control" name="cdAgent" id="field_cdAgent" data-cy="cdAgent" formControlName="cdAgent" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userCreation" jhiTranslate="novaApp.historiqueAction.userCreation">User Creation</label>
+          <input
+            type="text"
+            class="form-control"
+            name="userCreation"
+            id="field_userCreation"
+            data-cy="userCreation"
+            formControlName="userCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeCreation" jhiTranslate="novaApp.historiqueAction.timeCreation">Time Creation</label>
+          <input
+            type="time"
+            class="form-control"
+            name="timeCreation"
+            id="field_timeCreation"
+            data-cy="timeCreation"
+            formControlName="timeCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userMaj" jhiTranslate="novaApp.historiqueAction.userMaj">User Maj</label>
+          <input type="text" class="form-control" name="userMaj" id="field_userMaj" data-cy="userMaj" formControlName="userMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeMaj" jhiTranslate="novaApp.historiqueAction.timeMaj">Time Maj</label>
+          <input type="time" class="form-control" name="timeMaj" id="field_timeMaj" data-cy="timeMaj" formControlName="timeMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numMaj" jhiTranslate="novaApp.historiqueAction.numMaj">Num Maj</label>
+          <input type="number" class="form-control" name="numMaj" id="field_numMaj" data-cy="numMaj" formControlName="numMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dossier" jhiTranslate="novaApp.historiqueAction.dossier">Dossier</label>
+          <select
+            class="form-control"
+            id="field_dossier"
+            data-cy="dossier"
+            name="dossier"
+            formControlName="dossier"
+            [compareWith]="compareDossier"
+          >
+            <option [ngValue]="null"></option>
+            @for (dossierOption of dossiersSharedCollection(); track $index) {
+              <option [ngValue]="dossierOption">{{ dossierOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_demarche" jhiTranslate="novaApp.historiqueAction.demarche">Demarche</label>
+          <select
+            class="form-control"
+            id="field_demarche"
+            data-cy="demarche"
+            name="demarche"
+            formControlName="demarche"
+            [compareWith]="compareDemarche"
+          >
+            <option [ngValue]="null"></option>
+            @for (demarcheOption of demarchesSharedCollection(); track $index) {
+              <option [ngValue]="demarcheOption">{{ demarcheOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

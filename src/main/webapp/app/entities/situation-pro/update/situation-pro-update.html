@@ -1,0 +1,164 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-situation-pro-heading"
+        data-cy="SituationProCreateUpdateHeading"
+        jhiTranslate="novaApp.situationPro.home.createOrEditLabel"
+      >
+        Create or edit a Situation Pro
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.situationPro.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateDebut" jhiTranslate="novaApp.situationPro.dateDebut">Date Debut</label>
+          <div class="input-group">
+            <input
+              id="field_dateDebut"
+              data-cy="dateDebut"
+              type="text"
+              class="form-control"
+              name="dateDebut"
+              ngbDatepicker
+              #dateDebutDp="ngbDatepicker"
+              formControlName="dateDebut"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateDebutDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateFin" jhiTranslate="novaApp.situationPro.dateFin">Date Fin</label>
+          <div class="input-group">
+            <input
+              id="field_dateFin"
+              data-cy="dateFin"
+              type="text"
+              class="form-control"
+              name="dateFin"
+              ngbDatepicker
+              #dateFinDp="ngbDatepicker"
+              formControlName="dateFin"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateFinDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_code" jhiTranslate="novaApp.situationPro.code">Code</label>
+          <input type="text" class="form-control" name="code" id="field_code" data-cy="code" formControlName="code" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_commentaire" jhiTranslate="novaApp.situationPro.commentaire">Commentaire</label>
+          <input
+            type="text"
+            class="form-control"
+            name="commentaire"
+            id="field_commentaire"
+            data-cy="commentaire"
+            formControlName="commentaire"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_idDebiteur" jhiTranslate="novaApp.situationPro.idDebiteur">Id Debiteur</label>
+          <input
+            type="number"
+            class="form-control"
+            name="idDebiteur"
+            id="field_idDebiteur"
+            data-cy="idDebiteur"
+            formControlName="idDebiteur"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cdAgent" jhiTranslate="novaApp.situationPro.cdAgent">Cd Agent</label>
+          <input type="text" class="form-control" name="cdAgent" id="field_cdAgent" data-cy="cdAgent" formControlName="cdAgent" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userCreation" jhiTranslate="novaApp.situationPro.userCreation">User Creation</label>
+          <input
+            type="text"
+            class="form-control"
+            name="userCreation"
+            id="field_userCreation"
+            data-cy="userCreation"
+            formControlName="userCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeCreation" jhiTranslate="novaApp.situationPro.timeCreation">Time Creation</label>
+          <input
+            type="time"
+            class="form-control"
+            name="timeCreation"
+            id="field_timeCreation"
+            data-cy="timeCreation"
+            formControlName="timeCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userMaj" jhiTranslate="novaApp.situationPro.userMaj">User Maj</label>
+          <input type="text" class="form-control" name="userMaj" id="field_userMaj" data-cy="userMaj" formControlName="userMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeMaj" jhiTranslate="novaApp.situationPro.timeMaj">Time Maj</label>
+          <input type="time" class="form-control" name="timeMaj" id="field_timeMaj" data-cy="timeMaj" formControlName="timeMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numMaj" jhiTranslate="novaApp.situationPro.numMaj">Num Maj</label>
+          <input type="number" class="form-control" name="numMaj" id="field_numMaj" data-cy="numMaj" formControlName="numMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_debiteur" jhiTranslate="novaApp.situationPro.debiteur">Debiteur</label>
+          <select
+            class="form-control"
+            id="field_debiteur"
+            data-cy="debiteur"
+            name="debiteur"
+            formControlName="debiteur"
+            [compareWith]="comparePersonne"
+          >
+            <option [ngValue]="null"></option>
+            @for (personneOption of personnesSharedCollection(); track $index) {
+              <option [ngValue]="personneOption">{{ personneOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

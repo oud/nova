@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (etudeSolvabilite(); as etudeSolvabiliteRef) {
+      <div>
+        <h2 data-cy="etudeSolvabiliteDetailsHeading">
+          <span jhiTranslate="novaApp.etudeSolvabilite.detail.title">Etude Solvabilite</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ etudeSolvabiliteRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etudeSolvabilite.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ etudeSolvabiliteRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etudeSolvabilite.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ etudeSolvabiliteRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etudeSolvabilite.dossier">Dossier</span></dt>
+          <dd>
+            @if (etudeSolvabilite()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', etudeSolvabilite()!.dossier?.id, 'view']">{{ etudeSolvabiliteRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/etude-solvabilite', etudeSolvabiliteRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,105 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-etat-dette-creance-heading"
+        data-cy="EtatDetteCreanceCreateUpdateHeading"
+        jhiTranslate="novaApp.etatDetteCreance.home.createOrEditLabel"
+      >
+        Create or edit a Etat Dette Creance
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.etatDetteCreance.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_typeCreance" jhiTranslate="novaApp.etatDetteCreance.typeCreance">Type Creance</label>
+          <select class="form-control" name="typeCreance" formControlName="typeCreance" id="field_typeCreance" data-cy="typeCreance">
+            <option [ngValue]="null">{{ 'novaApp.TypeCreance.null' | translate }}</option>
+            @for (typeCreance of typeCreanceValues; track $index) {
+              <option [value]="typeCreance">{{ 'novaApp.TypeCreance.' + typeCreance | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_montantRecouvreInitial" jhiTranslate="novaApp.etatDetteCreance.montantRecouvreInitial"
+            >Montant Recouvre Initial</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="montantRecouvreInitial"
+            id="field_montantRecouvreInitial"
+            data-cy="montantRecouvreInitial"
+            formControlName="montantRecouvreInitial"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userCreation" jhiTranslate="novaApp.etatDetteCreance.userCreation">User Creation</label>
+          <input
+            type="text"
+            class="form-control"
+            name="userCreation"
+            id="field_userCreation"
+            data-cy="userCreation"
+            formControlName="userCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeCreation" jhiTranslate="novaApp.etatDetteCreance.timeCreation">Time Creation</label>
+          <input
+            type="time"
+            class="form-control"
+            name="timeCreation"
+            id="field_timeCreation"
+            data-cy="timeCreation"
+            formControlName="timeCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_echeancier" jhiTranslate="novaApp.etatDetteCreance.echeancier">Echeancier</label>
+          <select
+            class="form-control"
+            id="field_echeancier"
+            data-cy="echeancier"
+            name="echeancier"
+            formControlName="echeancier"
+            [compareWith]="compareEcheancier"
+          >
+            <option [ngValue]="null"></option>
+            @for (echeancierOption of echeanciersSharedCollection(); track $index) {
+              <option [ngValue]="echeancierOption">{{ echeancierOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

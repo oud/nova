@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (beneficiaire(); as beneficiaireRef) {
+      <div>
+        <h2 data-cy="beneficiaireDetailsHeading"><span jhiTranslate="novaApp.beneficiaire.detail.title">Beneficiaire</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ beneficiaireRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.beneficiaire.montantBasePA">Montant Base PA</span></dt>
+          <dd>
+            <span>{{ beneficiaireRef.montantBasePA }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.beneficiaire.dateSortie">Date Sortie</span></dt>
+          <dd>
+            <span>{{ beneficiaireRef.dateSortie | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.beneficiaire.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ beneficiaireRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.beneficiaire.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ beneficiaireRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.beneficiaire.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ beneficiaireRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.beneficiaire.titreExecutoire">Titre Executoire</span></dt>
+          <dd>
+            @if (beneficiaire()!.titreExecutoire) {
+              <div>
+                <a [routerLink]="['/titre-executoire', beneficiaire()!.titreExecutoire?.id, 'view']">{{
+                  beneficiaireRef.titreExecutoire?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="novaApp.beneficiaire.personne">Personne</span></dt>
+          <dd>
+            @if (beneficiaire()!.personne) {
+              <div>
+                <a [routerLink]="['/personne', beneficiaire()!.personne?.id, 'view']">{{ beneficiaireRef.personne?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/beneficiaire', beneficiaireRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

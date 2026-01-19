@@ -1,0 +1,95 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (demarche(); as demarcheRef) {
+      <div>
+        <h2 data-cy="demarcheDetailsHeading"><span jhiTranslate="novaApp.demarche.detail.title">Demarche</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ demarcheRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.date">Date</span></dt>
+          <dd>
+            <span>{{ demarcheRef.date | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.numero">Numero</span></dt>
+          <dd>
+            <span>{{ demarcheRef.numero }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.origine">Origine</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.OrigineDemarche.' + (demarcheRef.origine ?? 'null')">{{
+              { null: '', DEFAILLANCE: 'DEFAILLANCE', ARRIERE: 'ARRIERE', IF_IMPAYES: 'IF_IMPAYES', ECHEC: 'ECHEC', IF_SEULE: 'IF_SEULE' }[
+                demarcheRef.origine ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.statut">Statut</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.DemarcheStatut.' + (demarcheRef.statut ?? 'null')">{{
+              {
+                null: '',
+                INITIAL: 'INITIAL',
+                EN_ATTENTE: 'EN_ATTENTE',
+                APPROUVE: 'APPROUVE',
+                A_VERIFIER: 'A_VERIFIER',
+                A_TRAITER: 'A_TRAITER',
+                POUR_MSA: 'POUR_MSA',
+                REFUSE: 'REFUSE',
+                A_SAISIR: 'A_SAISIR',
+                POUR_NSF: 'POUR_NSF',
+              }[demarcheRef.statut ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.cdAgent">Cd Agent</span></dt>
+          <dd>
+            <span>{{ demarcheRef.cdAgent }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ demarcheRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ demarcheRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ demarcheRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ demarcheRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ demarcheRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.demarche.dossier">Dossier</span></dt>
+          <dd>
+            @if (demarche()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', demarche()!.dossier?.id, 'view']">{{ demarcheRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/demarche', demarcheRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

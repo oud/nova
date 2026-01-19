@@ -1,0 +1,178 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-personne-heading" data-cy="PersonneCreateUpdateHeading" jhiTranslate="novaApp.personne.home.createOrEditLabel">
+        Create or edit a Personne
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.personne.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_nir" jhiTranslate="novaApp.personne.nir">Nir</label>
+          <input type="text" class="form-control" name="nir" id="field_nir" data-cy="nir" formControlName="nir" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cleNir" jhiTranslate="novaApp.personne.cleNir">Cle Nir</label>
+          <input type="text" class="form-control" name="cleNir" id="field_cleNir" data-cy="cleNir" formControlName="cleNir" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numAllocCristal" jhiTranslate="novaApp.personne.numAllocCristal">Num Alloc Cristal</label>
+          <input
+            type="number"
+            class="form-control"
+            name="numAllocCristal"
+            id="field_numAllocCristal"
+            data-cy="numAllocCristal"
+            formControlName="numAllocCristal"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numPersCristal" jhiTranslate="novaApp.personne.numPersCristal">Num Pers Cristal</label>
+          <input
+            type="number"
+            class="form-control"
+            name="numPersCristal"
+            id="field_numPersCristal"
+            data-cy="numPersCristal"
+            formControlName="numPersCristal"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cdOrganisme" jhiTranslate="novaApp.personne.cdOrganisme">Cd Organisme</label>
+          <input
+            type="text"
+            class="form-control"
+            name="cdOrganisme"
+            id="field_cdOrganisme"
+            data-cy="cdOrganisme"
+            formControlName="cdOrganisme"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_typeOrganisme" jhiTranslate="novaApp.personne.typeOrganisme">Type Organisme</label>
+          <select
+            class="form-control"
+            name="typeOrganisme"
+            formControlName="typeOrganisme"
+            id="field_typeOrganisme"
+            data-cy="typeOrganisme"
+          >
+            <option [ngValue]="null">{{ 'novaApp.OrganismeRattachement.null' | translate }}</option>
+            @for (organismeRattachement of organismeRattachementValues; track $index) {
+              <option [value]="organismeRattachement">{{ 'novaApp.OrganismeRattachement.' + organismeRattachement | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numInterneTiers" jhiTranslate="novaApp.personne.numInterneTiers">Num Interne Tiers</label>
+          <input
+            type="number"
+            class="form-control"
+            name="numInterneTiers"
+            id="field_numInterneTiers"
+            data-cy="numInterneTiers"
+            formControlName="numInterneTiers"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numTiers" jhiTranslate="novaApp.personne.numTiers">Num Tiers</label>
+          <input type="number" class="form-control" name="numTiers" id="field_numTiers" data-cy="numTiers" formControlName="numTiers" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_rangFonctionTiers" jhiTranslate="novaApp.personne.rangFonctionTiers"
+            >Rang Fonction Tiers</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="rangFonctionTiers"
+            id="field_rangFonctionTiers"
+            data-cy="rangFonctionTiers"
+            formControlName="rangFonctionTiers"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dtdSitfam" jhiTranslate="novaApp.personne.dtdSitfam">Dtd Sitfam</label>
+          <div class="input-group">
+            <input
+              id="field_dtdSitfam"
+              data-cy="dtdSitfam"
+              type="text"
+              class="form-control"
+              name="dtdSitfam"
+              ngbDatepicker
+              #dtdSitfamDp="ngbDatepicker"
+              formControlName="dtdSitfam"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dtdSitfamDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cdSitfam" jhiTranslate="novaApp.personne.cdSitfam">Cd Sitfam</label>
+          <input type="text" class="form-control" name="cdSitfam" id="field_cdSitfam" data-cy="cdSitfam" formControlName="cdSitfam" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cdNationalite" jhiTranslate="novaApp.personne.cdNationalite">Cd Nationalite</label>
+          <input
+            type="text"
+            class="form-control"
+            name="cdNationalite"
+            id="field_cdNationalite"
+            data-cy="cdNationalite"
+            formControlName="cdNationalite"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userMaj" jhiTranslate="novaApp.personne.userMaj">User Maj</label>
+          <input type="text" class="form-control" name="userMaj" id="field_userMaj" data-cy="userMaj" formControlName="userMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeMaj" jhiTranslate="novaApp.personne.timeMaj">Time Maj</label>
+          <input type="time" class="form-control" name="timeMaj" id="field_timeMaj" data-cy="timeMaj" formControlName="timeMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numMaj" jhiTranslate="novaApp.personne.numMaj">Num Maj</label>
+          <input type="number" class="form-control" name="numMaj" id="field_numMaj" data-cy="numMaj" formControlName="numMaj" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

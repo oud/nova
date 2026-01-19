@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (situationPro(); as situationProRef) {
+      <div>
+        <h2 data-cy="situationProDetailsHeading"><span jhiTranslate="novaApp.situationPro.detail.title">Situation Pro</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ situationProRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.dateDebut">Date Debut</span></dt>
+          <dd>
+            <span>{{ situationProRef.dateDebut | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.dateFin">Date Fin</span></dt>
+          <dd>
+            <span>{{ situationProRef.dateFin | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.code">Code</span></dt>
+          <dd>
+            <span>{{ situationProRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.commentaire">Commentaire</span></dt>
+          <dd>
+            <span>{{ situationProRef.commentaire }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.idDebiteur">Id Debiteur</span></dt>
+          <dd>
+            <span>{{ situationProRef.idDebiteur }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.cdAgent">Cd Agent</span></dt>
+          <dd>
+            <span>{{ situationProRef.cdAgent }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ situationProRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ situationProRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ situationProRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ situationProRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ situationProRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.situationPro.debiteur">Debiteur</span></dt>
+          <dd>
+            @if (situationPro()!.debiteur) {
+              <div>
+                <a [routerLink]="['/personne', situationPro()!.debiteur?.id, 'view']">{{ situationProRef.debiteur?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/situation-pro', situationProRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

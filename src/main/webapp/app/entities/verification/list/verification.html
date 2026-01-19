@@ -1,0 +1,196 @@
+<div>
+  <h2 id="page-heading" data-cy="VerificationHeading">
+    <span jhiTranslate="novaApp.verification.home.title">Verifications</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.verification.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-verification"
+        [routerLink]="['/verification/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.verification.home.createLabel">Create a new Verification</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (verifications().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.verification.home.notFound">No Verifications found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="motif">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.motif">Motif</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateVerif">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.dateVerif">Date Verif</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateEligible">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.dateEligible">Date Eligible</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="scoreVerif">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.scoreVerif">Score Verif</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codeAgentVerif">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.codeAgentVerif">Code Agent Verif</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cdAgent">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.cdAgent">Cd Agent</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.userCreation">User Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.timeCreation">Time Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.userMaj">User Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.timeMaj">Time Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.verification.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (verification of verifications(); track trackId(verification)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/verification', verification.id, 'view']">{{ verification.id }}</a>
+              </td>
+              <td [jhiTranslate]="'novaApp.MotifVerif.' + (verification.motif ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    A_VERIFIER: 'A_VERIFIER',
+                    A_VERIFIER_RJT: 'A_VERIFIER_RJT',
+                    ENC_VERIF: 'ENC_VERIF',
+                    REJETE: 'REJETE',
+                    LIB_AUTO: 'LIB_AUTO',
+                    VALIDE_NON_VERI: 'VALIDE_NON_VERI',
+                    VALIDE: 'VALIDE',
+                  }[verification.motif ?? 'null']
+                }}
+              </td>
+              <td>{{ verification.dateVerif | formatMediumDate }}</td>
+              <td>{{ verification.dateEligible | formatMediumDate }}</td>
+              <td>{{ verification.scoreVerif }}</td>
+              <td>{{ verification.codeAgentVerif }}</td>
+              <td>{{ verification.cdAgent }}</td>
+              <td>{{ verification.userCreation }}</td>
+              <td>{{ verification.timeCreation }}</td>
+              <td>{{ verification.userMaj }}</td>
+              <td>{{ verification.timeMaj }}</td>
+              <td>{{ verification.numMaj }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/verification', verification.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/verification', verification.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(verification)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (verifications().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

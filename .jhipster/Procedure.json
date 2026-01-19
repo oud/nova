@@ -1,0 +1,67 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095827"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "rang",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "nature",
+      "fieldType": "ProcedureNature",
+      "fieldValues": "PROC_AMIABLE,PAIEMENT_DIRECT,SAISIE_REMU,RCV_PUBLIC,SAISIE_PRESTA,PROC_JEX,MIN_AFF_ETR,MIN_JUSTICE"
+    },
+    {
+      "fieldName": "dateInit",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dateSusp",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dateCloture",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Procedure",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "statutProcedure",
+      "relationshipName": "statut",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "echeancier",
+      "relationshipName": "echeancier",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "modePaiement",
+      "relationshipName": "modePaiement",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

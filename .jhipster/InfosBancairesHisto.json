@@ -1,0 +1,43 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095837"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "titulaireCompteDebite",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "bic",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "iban",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "rumSepa",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "dtSignatureSepa",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    }
+  ],
+  "name": "InfosBancairesHisto",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

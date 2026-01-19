@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (penalite(); as penaliteRef) {
+      <div>
+        <h2 data-cy="penaliteDetailsHeading"><span jhiTranslate="novaApp.penalite.detail.title">Penalite</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ penaliteRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.mtImplante">Mt Implante</span></dt>
+          <dd>
+            <span>{{ penaliteRef.mtImplante }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.mtRemise">Mt Remise</span></dt>
+          <dd>
+            <span>{{ penaliteRef.mtRemise }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.solde">Solde</span></dt>
+          <dd>
+            <span>{{ penaliteRef.solde }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.dtPenalite">Dt Penalite</span></dt>
+          <dd>
+            <span>{{ penaliteRef.dtPenalite | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.dtLimite">Dt Limite</span></dt>
+          <dd>
+            <span>{{ penaliteRef.dtLimite | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.dtRecours">Dt Recours</span></dt>
+          <dd>
+            <span>{{ penaliteRef.dtRecours | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.motifRemise">Motif Remise</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.CodeMotifRemisePenalite.' + (penaliteRef.motifRemise ?? 'null')">{{
+              { null: '', BONNE_FOI_DEB: 'BONNE_FOI_DEB', RESS_INSUFF: 'RESS_INSUFF', ABS_ELE_REELS: 'ABS_ELE_REELS' }[
+                penaliteRef.motifRemise ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.commentaireRemise">Commentaire Remise</span></dt>
+          <dd>
+            <span>{{ penaliteRef.commentaireRemise }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.dtDecisionRemise">Dt Decision Remise</span></dt>
+          <dd>
+            <span>{{ penaliteRef.dtDecisionRemise | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.accordRemise">Accord Remise</span></dt>
+          <dd>
+            <span>{{ penaliteRef.accordRemise }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.dtAnnulation">Dt Annulation</span></dt>
+          <dd>
+            <span>{{ penaliteRef.dtAnnulation | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.motifAnnulation">Motif Annulation</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.CodeMotifAnnulationPenalite.' + (penaliteRef.motifAnnulation ?? 'null')">{{
+              {
+                null: '',
+                ABDN_CREANCE: 'ABDN_CREANCE',
+                ERREUR_CAF: 'ERREUR_CAF',
+                COURRIER_PND: 'COURRIER_PND',
+                PAIEMENT_IF8J: 'PAIEMENT_IF8J',
+                DECES_DEBITEUR: 'DECES_DEBITEUR',
+                DECES_ENFANT: 'DECES_ENFANT',
+                DISPARITION: 'DISPARITION',
+                BASCULE_NSF: 'BASCULE_NSF',
+              }[penaliteRef.motifAnnulation ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.commentaireAnnulation">Commentaire Annulation</span></dt>
+          <dd>
+            <span>{{ penaliteRef.commentaireAnnulation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.dtAnnulationRemise">Dt Annulation Remise</span></dt>
+          <dd>
+            <span>{{ penaliteRef.dtAnnulationRemise | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.cdAgent">Cd Agent</span></dt>
+          <dd>
+            <span>{{ penaliteRef.cdAgent }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ penaliteRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ penaliteRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ penaliteRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ penaliteRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ penaliteRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.penalite.dossier">Dossier</span></dt>
+          <dd>
+            @if (penalite()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', penalite()!.dossier?.id, 'view']">{{ penaliteRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/penalite', penaliteRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

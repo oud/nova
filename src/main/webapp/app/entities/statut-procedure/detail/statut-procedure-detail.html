@@ -1,0 +1,125 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (statutProcedure(); as statutProcedureRef) {
+      <div>
+        <h2 data-cy="statutProcedureDetailsHeading"><span jhiTranslate="novaApp.statutProcedure.detail.title">Statut Procedure</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.statut">Statut</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.ProcedureStatut.' + (statutProcedureRef.statut ?? 'null')">{{
+              {
+                null: '',
+                A_INITIALISER: 'A_INITIALISER',
+                INITIALISE: 'INITIALISE',
+                ATT_PAIEMENT: 'ATT_PAIEMENT',
+                EN_COURS: 'EN_COURS',
+                A_TRAITER: 'A_TRAITER',
+                DEFAILLANCE: 'DEFAILLANCE',
+                SUSPENDU: 'SUSPENDU',
+                A_CLOTURER: 'A_CLOTURER',
+                CLOTURE: 'CLOTURE',
+                DELAI_DEPASSE: 'DELAI_DEPASSE',
+              }[statutProcedureRef.statut ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.motif">Motif</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.ProcedureMotif.' + (statutProcedureRef.motif ?? 'null')">{{
+              {
+                null: '',
+                DETTE_SOLDEE: 'DETTE_SOLDEE',
+                PAS_REC_FORCE: 'PAS_REC_FORCE',
+                DETTE_PRESCRITE: 'DETTE_PRESCRITE',
+                FDS_INSAISIS: 'FDS_INSAISIS',
+                ABDN_CREANCIER: 'ABDN_CREANCIER',
+                REV_PA_EN_COURS: 'REV_PA_EN_COURS',
+                REG_DOS_EN_CRS: 'REG_DOS_EN_CRS',
+                ATT_JUSTIF: 'ATT_JUSTIF',
+                ERREUR_CAF: 'ERREUR_CAF',
+                DECES: 'DECES',
+                FIN_PA_DUE: 'FIN_PA_DUE',
+                INSOLVABILITE: 'INSOLVABILITE',
+                ANN_REM_PEN: 'ANN_REM_PEN',
+              }[statutProcedureRef.motif ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.dateDebut">Date Debut</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.dateDebut | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.dateFin">Date Fin</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.dateFin | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.commentaire">Commentaire</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.commentaire }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.motifDetailCloPro">Motif Detail Clo Pro</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.motifDetailCloPro }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.flagIfEnCours">Flag If En Cours</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.flagIfEnCours }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.flagEnvoiCourrier">Flag Envoi Courrier</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.flagEnvoiCourrier }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.cdAgent">Cd Agent</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.cdAgent }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ statutProcedureRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutProcedure.procedure">Procedure</span></dt>
+          <dd>
+            @if (statutProcedure()!.procedure) {
+              <div>
+                <a [routerLink]="['/procedure', statutProcedure()!.procedure?.id, 'view']">{{ statutProcedureRef.procedure?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/statut-procedure', statutProcedureRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,164 @@
+<div>
+  <h2 id="page-heading" data-cy="EtatDetteCreanceHeading">
+    <span jhiTranslate="novaApp.etatDetteCreance.home.title">Etat Dette Creances</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.etatDetteCreance.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-etat-dette-creance"
+        [routerLink]="['/etat-dette-creance/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.etatDetteCreance.home.createLabel">Create a new Etat Dette Creance</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (etatDetteCreances().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.etatDetteCreance.home.notFound">No Etat Dette Creances found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="typeCreance">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.etatDetteCreance.typeCreance">Type Creance</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montantRecouvreInitial">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.etatDetteCreance.montantRecouvreInitial">Montant Recouvre Initial</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.etatDetteCreance.userCreation">User Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.etatDetteCreance.timeCreation">Time Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="echeancier.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.etatDetteCreance.echeancier">Echeancier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (etatDetteCreance of etatDetteCreances(); track trackId(etatDetteCreance)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/etat-dette-creance', etatDetteCreance.id, 'view']">{{ etatDetteCreance.id }}</a>
+              </td>
+              <td [jhiTranslate]="'novaApp.TypeCreance.' + (etatDetteCreance.typeCreance ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    RTC: 'RTC',
+                    ITC: 'ITC',
+                    IPE: 'IPE',
+                    RPE: 'RPE',
+                    RSF: 'RSF',
+                    RAP: 'RAP',
+                    RFJ: 'RFJ',
+                    RFI: 'RFI',
+                    RDI: 'RDI',
+                    RFG: 'RFG',
+                  }[etatDetteCreance.typeCreance ?? 'null']
+                }}
+              </td>
+              <td>{{ etatDetteCreance.montantRecouvreInitial }}</td>
+              <td>{{ etatDetteCreance.userCreation }}</td>
+              <td>{{ etatDetteCreance.timeCreation }}</td>
+              <td>
+                @if (etatDetteCreance.echeancier) {
+                  <div>
+                    <a [routerLink]="['/echeancier', etatDetteCreance.echeancier.id, 'view']">{{ etatDetteCreance.echeancier.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/etat-dette-creance', etatDetteCreance.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/etat-dette-creance', etatDetteCreance.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(etatDetteCreance)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (etatDetteCreances().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

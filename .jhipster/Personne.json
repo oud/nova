@@ -1,0 +1,83 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095823"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nir",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "cleNir",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "numAllocCristal",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "numPersCristal",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "cdOrganisme",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "typeOrganisme",
+      "fieldType": "OrganismeRattachement",
+      "fieldValues": "CAF,MSA"
+    },
+    {
+      "fieldName": "numInterneTiers",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "numTiers",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "rangFonctionTiers",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "dtdSitfam",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "cdSitfam",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "cdNationalite",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Personne",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "infosBancairesHisto",
+      "relationshipName": "infosBancaires",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

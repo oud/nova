@@ -1,0 +1,81 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095825"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "codeOrga",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "libelle",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "detail",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "valeurAv",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "valeurAp",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "date",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "origine",
+      "fieldType": "OrigineAction",
+      "fieldValues": "REC,EUA,IF"
+    },
+    {
+      "fieldName": "cdAgent",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "HistoriqueAction",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "dossier",
+      "relationshipName": "dossier",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "demarche",
+      "relationshipName": "demarche",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

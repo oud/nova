@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (etatDetteCreance(); as etatDetteCreanceRef) {
+      <div>
+        <h2 data-cy="etatDetteCreanceDetailsHeading">
+          <span jhiTranslate="novaApp.etatDetteCreance.detail.title">Etat Dette Creance</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ etatDetteCreanceRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteCreance.typeCreance">Type Creance</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.TypeCreance.' + (etatDetteCreanceRef.typeCreance ?? 'null')">{{
+              {
+                null: '',
+                RTC: 'RTC',
+                ITC: 'ITC',
+                IPE: 'IPE',
+                RPE: 'RPE',
+                RSF: 'RSF',
+                RAP: 'RAP',
+                RFJ: 'RFJ',
+                RFI: 'RFI',
+                RDI: 'RDI',
+                RFG: 'RFG',
+              }[etatDetteCreanceRef.typeCreance ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteCreance.montantRecouvreInitial">Montant Recouvre Initial</span></dt>
+          <dd>
+            <span>{{ etatDetteCreanceRef.montantRecouvreInitial }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteCreance.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ etatDetteCreanceRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteCreance.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ etatDetteCreanceRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteCreance.echeancier">Echeancier</span></dt>
+          <dd>
+            @if (etatDetteCreance()!.echeancier) {
+              <div>
+                <a [routerLink]="['/echeancier', etatDetteCreance()!.echeancier?.id, 'view']">{{ etatDetteCreanceRef.echeancier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/etat-dette-creance', etatDetteCreanceRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

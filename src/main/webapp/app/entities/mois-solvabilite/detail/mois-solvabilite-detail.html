@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (moisSolvabilite(); as moisSolvabiliteRef) {
+      <div>
+        <h2 data-cy="moisSolvabiliteDetailsHeading"><span jhiTranslate="novaApp.moisSolvabilite.detail.title">Mois Solvabilite</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ moisSolvabiliteRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.moisSolvabilite.mois">Mois</span></dt>
+          <dd>
+            <span>{{ moisSolvabiliteRef.mois | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.moisSolvabilite.codeEtat">Code Etat</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.CodeEtatSolvabilite.' + (moisSolvabiliteRef.codeEtat ?? 'null')">{{
+              { null: '', NC: 'NC', INS: 'INS', SOL: 'SOL' }[moisSolvabiliteRef.codeEtat ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.moisSolvabilite.cdAgent">Cd Agent</span></dt>
+          <dd>
+            <span>{{ moisSolvabiliteRef.cdAgent }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.moisSolvabilite.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ moisSolvabiliteRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.moisSolvabilite.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ moisSolvabiliteRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.moisSolvabilite.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ moisSolvabiliteRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.moisSolvabilite.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ moisSolvabiliteRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.moisSolvabilite.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ moisSolvabiliteRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.moisSolvabilite.etudeSolvabilite">Etude Solvabilite</span></dt>
+          <dd>
+            @if (moisSolvabilite()!.etudeSolvabilite) {
+              <div>
+                <a [routerLink]="['/etude-solvabilite', moisSolvabilite()!.etudeSolvabilite?.id, 'view']">{{
+                  moisSolvabiliteRef.etudeSolvabilite?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/mois-solvabilite', moisSolvabiliteRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,19 @@
+export enum DemarcheStatut {
+  INITIAL = 'INITIAL',
+
+  EN_ATTENTE = 'EN_ATTENTE',
+
+  APPROUVE = 'APPROUVE',
+
+  A_VERIFIER = 'A_VERIFIER',
+
+  A_TRAITER = 'A_TRAITER',
+
+  POUR_MSA = 'POUR_MSA',
+
+  REFUSE = 'REFUSE',
+
+  A_SAISIR = 'A_SAISIR',
+
+  POUR_NSF = 'POUR_NSF',
+}

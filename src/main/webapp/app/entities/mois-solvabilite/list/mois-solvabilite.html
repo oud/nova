@@ -1,0 +1,184 @@
+<div>
+  <h2 id="page-heading" data-cy="MoisSolvabiliteHeading">
+    <span jhiTranslate="novaApp.moisSolvabilite.home.title">Mois Solvabilites</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.moisSolvabilite.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-mois-solvabilite"
+        [routerLink]="['/mois-solvabilite/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.moisSolvabilite.home.createLabel">Create a new Mois Solvabilite</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (moisSolvabilites().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.moisSolvabilite.home.notFound">No Mois Solvabilites found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mois">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.moisSolvabilite.mois">Mois</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codeEtat">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.moisSolvabilite.codeEtat">Code Etat</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cdAgent">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.moisSolvabilite.cdAgent">Cd Agent</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.moisSolvabilite.userCreation">User Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.moisSolvabilite.timeCreation">Time Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.moisSolvabilite.userMaj">User Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.moisSolvabilite.timeMaj">Time Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.moisSolvabilite.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="etudeSolvabilite.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.moisSolvabilite.etudeSolvabilite">Etude Solvabilite</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (moisSolvabilite of moisSolvabilites(); track trackId(moisSolvabilite)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/mois-solvabilite', moisSolvabilite.id, 'view']">{{ moisSolvabilite.id }}</a>
+              </td>
+              <td>{{ moisSolvabilite.mois | formatMediumDate }}</td>
+              <td [jhiTranslate]="'novaApp.CodeEtatSolvabilite.' + (moisSolvabilite.codeEtat ?? 'null')">
+                {{ { null: '', NC: 'NC', INS: 'INS', SOL: 'SOL' }[moisSolvabilite.codeEtat ?? 'null'] }}
+              </td>
+              <td>{{ moisSolvabilite.cdAgent }}</td>
+              <td>{{ moisSolvabilite.userCreation }}</td>
+              <td>{{ moisSolvabilite.timeCreation }}</td>
+              <td>{{ moisSolvabilite.userMaj }}</td>
+              <td>{{ moisSolvabilite.timeMaj }}</td>
+              <td>{{ moisSolvabilite.numMaj }}</td>
+              <td>
+                @if (moisSolvabilite.etudeSolvabilite) {
+                  <div>
+                    <a [routerLink]="['/etude-solvabilite', moisSolvabilite.etudeSolvabilite.id, 'view']">{{
+                      moisSolvabilite.etudeSolvabilite.id
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/mois-solvabilite', moisSolvabilite.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/mois-solvabilite', moisSolvabilite.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(moisSolvabilite)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (moisSolvabilites().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

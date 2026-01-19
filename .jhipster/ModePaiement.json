@@ -1,0 +1,43 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095826"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "code",
+      "fieldType": "ModalitePaiement",
+      "fieldValues": "PRELEVEMENT,VIREMENT,CHEQUE,INCONNU"
+    },
+    {
+      "fieldName": "dateEffet",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "ModePaiement",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "dossier",
+      "relationshipName": "dossier",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

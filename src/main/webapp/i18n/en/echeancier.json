@@ -1,0 +1,38 @@
+{
+  "novaApp": {
+    "echeancier": {
+      "home": {
+        "title": "Echeanciers",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Echeancier",
+        "createOrEditLabel": "Create or edit a Echeancier",
+        "notFound": "No Echeanciers found"
+      },
+      "created": "A new Echeancier is created with identifier {{ param }}",
+      "updated": "A Echeancier is updated with identifier {{ param }}",
+      "deleted": "A Echeancier is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Echeancier {{ id }}?"
+      },
+      "detail": {
+        "title": "Echeancier"
+      },
+      "id": "ID",
+      "montantRAV": "Montant RAV",
+      "montantPenalite": "Montant Penalite",
+      "montantRFG": "Montant RFG",
+      "codeMotif": "Code Motif",
+      "typeRemboursement": "Type Remboursement",
+      "codeMotifHorsDecret": "Code Motif Hors Decret",
+      "premierVersement": "Premier Versement",
+      "detteSupBMAF": "Dette Sup BMAF",
+      "timeCreationEcheancier": "Time Creation Echeancier",
+      "userMaj": "User Maj",
+      "timeMaj": "Time Maj",
+      "numMaj": "Num Maj",
+      "penalite": "Penalite",
+      "etude": "Etude",
+      "procedure": "Procedure"
+    }
+  }
+}

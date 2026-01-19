@@ -1,0 +1,53 @@
+{
+  "novaApp": {
+    "dossier": {
+      "home": {
+        "title": "Dossiers",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Dossier",
+        "createOrEditLabel": "Create or edit a Dossier",
+        "notFound": "No Dossiers found"
+      },
+      "created": "A new Dossier is created with identifier {{ param }}",
+      "updated": "A Dossier is updated with identifier {{ param }}",
+      "deleted": "A Dossier is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Dossier {{ id }}?"
+      },
+      "detail": {
+        "title": "Dossier"
+      },
+      "id": "ID",
+      "numDossierNor": "Num Dossier Nor",
+      "numeroDossierGAIA": "Numero Dossier GAIA",
+      "identifiantGAIA": "Identifiant GAIA",
+      "dateReceptionNor": "Date Reception Nor",
+      "dateCreation": "Date Creation",
+      "dateTraitement": "Date Traitement",
+      "validationDateNor": "Validation Date Nor",
+      "codeOrga": "Code Orga",
+      "dosVerrou": "Dos Verrou",
+      "dateVerrou": "Date Verrou",
+      "dosEnAttente": "Dos En Attente",
+      "attentePA": "Attente PA",
+      "teRetroactif": "Te Retroactif",
+      "cdAgent": "Cd Agent",
+      "userCreation": "User Creation",
+      "timeCreation": "Time Creation",
+      "userMaj": "User Maj",
+      "timeMaj": "Time Maj",
+      "numMaj": "Num Maj",
+      "verification": "Verification",
+      "titreExec": "Titre Exec",
+      "statut": "Statut",
+      "procedure": "Procedure",
+      "cible": "Cible",
+      "etude": "Etude",
+      "penalite": "Penalite",
+      "infosBancairesHisto": "Infos Bancaires Histo",
+      "defaillance": "Defaillance",
+      "debiteur": "Debiteur",
+      "creancier": "Creancier"
+    }
+  }
+}

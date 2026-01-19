@@ -1,0 +1,48 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095824"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "montantBasePA",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "dateSortie",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Beneficiaire",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "titreExecutoire",
+      "relationshipName": "titreExecutoire",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "personne",
+      "relationshipName": "personne",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -12,7 +12,50 @@
     <property name="timeType" value="time(6)" dbms="postgresql"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095816_added_entity_Dossier.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095817_added_entity_Echeancier.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095818_added_entity_EcheancierMois.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095819_added_entity_EcheancierMoisCreance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095820_added_entity_EcheancierMoisStatutHisto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095821_added_entity_EtatDetteCreance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095822_added_entity_EtatDetteMois.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095823_added_entity_Personne.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095824_added_entity_Beneficiaire.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095825_added_entity_HistoriqueAction.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095826_added_entity_ModePaiement.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095827_added_entity_Procedure.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095828_added_entity_Penalite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095829_added_entity_TitreExecutoire.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095830_added_entity_Verification.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095831_added_entity_StatutDossier.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095832_added_entity_StatutProcedure.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095833_added_entity_Demarche.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095834_added_entity_SituationPro.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095835_added_entity_EtudeSolvabilite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095836_added_entity_MoisSolvabilite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095837_added_entity_InfosBancairesHisto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095838_added_entity_CibleDossierJour.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20260119095816_added_entity_constraints_Dossier.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095817_added_entity_constraints_Echeancier.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095818_added_entity_constraints_EcheancierMois.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095819_added_entity_constraints_EcheancierMoisCreance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095821_added_entity_constraints_EtatDetteCreance.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095822_added_entity_constraints_EtatDetteMois.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095824_added_entity_constraints_Beneficiaire.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095825_added_entity_constraints_HistoriqueAction.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095826_added_entity_constraints_ModePaiement.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095827_added_entity_constraints_Procedure.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095828_added_entity_constraints_Penalite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095829_added_entity_constraints_TitreExecutoire.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095831_added_entity_constraints_StatutDossier.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095832_added_entity_constraints_StatutProcedure.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095833_added_entity_constraints_Demarche.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095834_added_entity_constraints_SituationPro.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095835_added_entity_constraints_EtudeSolvabilite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095836_added_entity_constraints_MoisSolvabilite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095837_added_entity_constraints_InfosBancairesHisto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260119095838_added_entity_constraints_CibleDossierJour.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

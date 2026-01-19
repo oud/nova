@@ -1,0 +1,224 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-echeancier-heading" data-cy="EcheancierCreateUpdateHeading" jhiTranslate="novaApp.echeancier.home.createOrEditLabel">
+        Create or edit a Echeancier
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.echeancier.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_montantRAV" jhiTranslate="novaApp.echeancier.montantRAV">Montant RAV</label>
+          <input
+            type="number"
+            class="form-control"
+            name="montantRAV"
+            id="field_montantRAV"
+            data-cy="montantRAV"
+            formControlName="montantRAV"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_montantPenalite" jhiTranslate="novaApp.echeancier.montantPenalite">Montant Penalite</label>
+          <input
+            type="number"
+            class="form-control"
+            name="montantPenalite"
+            id="field_montantPenalite"
+            data-cy="montantPenalite"
+            formControlName="montantPenalite"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_montantRFG" jhiTranslate="novaApp.echeancier.montantRFG">Montant RFG</label>
+          <input
+            type="number"
+            class="form-control"
+            name="montantRFG"
+            id="field_montantRFG"
+            data-cy="montantRFG"
+            formControlName="montantRFG"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_codeMotif" jhiTranslate="novaApp.echeancier.codeMotif">Code Motif</label>
+          <select class="form-control" name="codeMotif" formControlName="codeMotif" id="field_codeMotif" data-cy="codeMotif">
+            <option [ngValue]="null">{{ 'novaApp.MotifDette.null' | translate }}</option>
+            @for (motifDette of motifDetteValues; track $index) {
+              <option [value]="motifDette">{{ 'novaApp.MotifDette.' + motifDette | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_typeRemboursement" jhiTranslate="novaApp.echeancier.typeRemboursement"
+            >Type Remboursement</label
+          >
+          <select
+            class="form-control"
+            name="typeRemboursement"
+            formControlName="typeRemboursement"
+            id="field_typeRemboursement"
+            data-cy="typeRemboursement"
+          >
+            <option [ngValue]="null">{{ 'novaApp.TypeRemboursement.null' | translate }}</option>
+            @for (typeRemboursement of typeRemboursementValues; track $index) {
+              <option [value]="typeRemboursement">{{ 'novaApp.TypeRemboursement.' + typeRemboursement | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_codeMotifHorsDecret" jhiTranslate="novaApp.echeancier.codeMotifHorsDecret"
+            >Code Motif Hors Decret</label
+          >
+          <select
+            class="form-control"
+            name="codeMotifHorsDecret"
+            formControlName="codeMotifHorsDecret"
+            id="field_codeMotifHorsDecret"
+            data-cy="codeMotifHorsDecret"
+          >
+            <option [ngValue]="null">{{ 'novaApp.CodeMotifHorsDecret.null' | translate }}</option>
+            @for (codeMotifHorsDecret of codeMotifHorsDecretValues; track $index) {
+              <option [value]="codeMotifHorsDecret">{{ 'novaApp.CodeMotifHorsDecret.' + codeMotifHorsDecret | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_premierVersement" jhiTranslate="novaApp.echeancier.premierVersement"
+            >Premier Versement</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="premierVersement"
+            id="field_premierVersement"
+            data-cy="premierVersement"
+            formControlName="premierVersement"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_detteSupBMAF" jhiTranslate="novaApp.echeancier.detteSupBMAF">Dette Sup BMAF</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="detteSupBMAF"
+            id="field_detteSupBMAF"
+            data-cy="detteSupBMAF"
+            formControlName="detteSupBMAF"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeCreationEcheancier" jhiTranslate="novaApp.echeancier.timeCreationEcheancier"
+            >Time Creation Echeancier</label
+          >
+          <input
+            type="time"
+            class="form-control"
+            name="timeCreationEcheancier"
+            id="field_timeCreationEcheancier"
+            data-cy="timeCreationEcheancier"
+            formControlName="timeCreationEcheancier"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userMaj" jhiTranslate="novaApp.echeancier.userMaj">User Maj</label>
+          <input type="text" class="form-control" name="userMaj" id="field_userMaj" data-cy="userMaj" formControlName="userMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeMaj" jhiTranslate="novaApp.echeancier.timeMaj">Time Maj</label>
+          <input type="time" class="form-control" name="timeMaj" id="field_timeMaj" data-cy="timeMaj" formControlName="timeMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numMaj" jhiTranslate="novaApp.echeancier.numMaj">Num Maj</label>
+          <input type="number" class="form-control" name="numMaj" id="field_numMaj" data-cy="numMaj" formControlName="numMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_penalite" jhiTranslate="novaApp.echeancier.penalite">Penalite</label>
+          <select
+            class="form-control"
+            id="field_penalite"
+            data-cy="penalite"
+            name="penalite"
+            formControlName="penalite"
+            [compareWith]="comparePenalite"
+          >
+            <option [ngValue]="null"></option>
+            @for (penaliteOption of penalitesSharedCollection(); track $index) {
+              <option [ngValue]="penaliteOption">{{ penaliteOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_etude" jhiTranslate="novaApp.echeancier.etude">Etude</label>
+          <select
+            class="form-control"
+            id="field_etude"
+            data-cy="etude"
+            name="etude"
+            formControlName="etude"
+            [compareWith]="compareEtudeSolvabilite"
+          >
+            <option [ngValue]="null"></option>
+            @for (etudeSolvabiliteOption of etudeSolvabilitesSharedCollection(); track $index) {
+              <option [ngValue]="etudeSolvabiliteOption">{{ etudeSolvabiliteOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_procedure" jhiTranslate="novaApp.echeancier.procedure">Procedure</label>
+          <select
+            class="form-control"
+            id="field_procedure"
+            data-cy="procedure"
+            name="procedure"
+            formControlName="procedure"
+            [compareWith]="compareProcedure"
+          >
+            <option [ngValue]="null"></option>
+            @for (procedureOption of proceduresSharedCollection(); track $index) {
+              <option [ngValue]="procedureOption">{{ procedureOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

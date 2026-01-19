@@ -1,0 +1,11 @@
+id;statut;motif;date_debut;date_fin;commentaire;motif_detail_clo_pro;flag_if_en_cours;flag_envoi_courrier;cd_agent;user_creation;time_creation;user_maj;time_maj;num_maj
+1;SUSPENDU;INSOLVABILITE;2026-01-19;2026-01-18;aboard often shrill;enthusiastically;true;true;whereas shush;scarcely versus;11:45:00;disarm till;03:25:00;25331
+2;DEFAILLANCE;ATT_JUSTIF;2026-01-18;2026-01-18;motor unabashedly;brr crooked;true;false;all dramatize lined;tabletop timely unimpressively;07:22:00;concerning whenever;17:10:00;13433
+3;DEFAILLANCE;REG_DOS_EN_CRS;2026-01-19;2026-01-18;conclude bludgeon edible;cantaloupe on per;false;true;without;warming;01:23:00;wherever pop;13:22:00;20206
+4;EN_COURS;REV_PA_EN_COURS;2026-01-19;2026-01-19;perfectly;careless across;false;false;however sinful punctually;aside;08:15:00;aside blight;16:45:00;3633
+5;EN_COURS;DETTE_PRESCRITE;2026-01-19;2026-01-18;understanding strident;cautiously allocation;false;false;vacantly whose;governance;16:31:00;fearless zany;09:01:00;1475
+6;CLOTURE;ABDN_CREANCIER;2026-01-18;2026-01-18;toward unusual toward;ick institute pish;true;false;modulo wisely;eventually onto;14:37:00;weakly;05:15:00;12892
+7;CLOTURE;INSOLVABILITE;2026-01-18;2026-01-19;where happily;gosh spark;true;false;favorite prime violin;incidentally;09:42:00;giggle row;10:41:00;29300
+8;ATT_PAIEMENT;DECES;2026-01-18;2026-01-19;endow;ouch;true;true;next;adjourn;14:41:00;oh upright galoshes;02:59:00;31403
+9;EN_COURS;ERREUR_CAF;2026-01-18;2026-01-18;meh huzzah um;eek beautifully thankfully;false;true;elevator wallop up;injunction;17:08:00;worth aw slight;20:54:00;28465
+10;ATT_PAIEMENT;FDS_INSAISIS;2026-01-19;2026-01-19;dusk jubilantly yippee;times anti;false;true;colorless;ethical actually electric;03:44:00;but grok wonderfully;19:23:00;25691

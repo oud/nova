@@ -1,0 +1,75 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (cibleDossierJour(); as cibleDossierJourRef) {
+      <div>
+        <h2 data-cy="cibleDossierJourDetailsHeading">
+          <span jhiTranslate="novaApp.cibleDossierJour.detail.title">Cible Dossier Jour</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ cibleDossierJourRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.cibleDossierJour.code">Code</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.CodeCible.' + (cibleDossierJourRef.code ?? 'null')">{{
+              {
+                null: '',
+                PERIODE_DEF: 'PERIODE_DEF',
+                VENTIL: 'VENTIL',
+                CORREC_VENTIL: 'CORREC_VENTIL',
+                REC_FORCE: 'REC_FORCE',
+                CLOT_PROC_DETTE: 'CLOT_PROC_DETTE',
+                SOLVA: 'SOLVA',
+                ACCORD_DEB: 'ACCORD_DEB',
+                MOTIF_ETA_DETTE: 'MOTIF_ETA_DETTE',
+                IMP_PENALITE: 'IMP_PENALITE',
+                ANN_PENALITE: 'ANN_PENALITE',
+                REM_PENALITE: 'REM_PENALITE',
+                ASFR_HORS_HISTO: 'ASFR_HORS_HISTO',
+                PAS_SOL: 'PAS_SOL',
+                PAS_INS_DEM: 'PAS_INS_DEM',
+                PAS_INS_ENC: 'PAS_INS_ENC',
+              }[cibleDossierJourRef.code ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.cibleDossierJour.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ cibleDossierJourRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.cibleDossierJour.majDate">Maj Date</span></dt>
+          <dd>
+            <span>{{ cibleDossierJourRef.majDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.cibleDossierJour.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ cibleDossierJourRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.cibleDossierJour.dossier">Dossier</span></dt>
+          <dd>
+            @if (cibleDossierJour()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', cibleDossierJour()!.dossier?.id, 'view']">{{ cibleDossierJourRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/cible-dossier-jour', cibleDossierJourRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

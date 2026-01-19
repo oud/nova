@@ -1,0 +1,14 @@
+{
+  "novaApp": {
+    "DossierStatut": {
+      "null": "",
+      "INI": "INI",
+      "TRT": "TRT",
+      "ATT": "ATT",
+      "ENC": "ENC",
+      "SUS": "SUS",
+      "CLO": "CLO",
+      "SOMMEIL": "SOMMEIL"
+    }
+  }
+}

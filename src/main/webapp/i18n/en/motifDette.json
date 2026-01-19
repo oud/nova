@@ -1,0 +1,29 @@
+{
+  "novaApp": {
+    "MotifDette": {
+      "null": "",
+      "NOUVEAU_TE": "NOUVEAU_TE",
+      "PA_VERSEE": "PA_VERSEE",
+      "FIN_DE_PA_ENF": "FIN_DE_PA_ENF",
+      "INSOLVABILITE": "INSOLVABILITE",
+      "REGUL_CPT": "REGUL_CPT",
+      "DEFAUT_PAI": "DEFAUT_PAI",
+      "MODIF_SOLVA": "MODIF_SOLVA",
+      "DECES_ENF": "DECES_ENF",
+      "DECES_CRE": "DECES_CRE",
+      "CHGT_SITFAM": "CHGT_SITFAM",
+      "CHGT_SITENF": "CHGT_SITENF",
+      "PENALITE_PROC": "PENALITE_PROC",
+      "ANN_PENALITE": "ANN_PENALITE",
+      "AUCUN": "AUCUN",
+      "CONSTAT_SOLVA": "CONSTAT_SOLVA",
+      "TE_RETROACTIF": "TE_RETROACTIF",
+      "MAINT_DEF_AMIAB": "MAINT_DEF_AMIAB",
+      "DEF_AVANT_IF": "DEF_AVANT_IF",
+      "SIGNALT_IMPAYES": "SIGNALT_IMPAYES",
+      "AUTRE_MOTIF": "AUTRE_MOTIF",
+      "PENALITE_SEULE": "PENALITE_SEULE",
+      "AJOUT_ENFANT": "AJOUT_ENFANT"
+    }
+  }
+}

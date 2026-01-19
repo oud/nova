@@ -1,0 +1,30 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095835"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    }
+  ],
+  "name": "EtudeSolvabilite",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "moisSolvabilite",
+      "relationshipName": "mois",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

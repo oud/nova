@@ -1,0 +1,158 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095816"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "numDossierNor",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "numeroDossierGAIA",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "identifiantGAIA",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "dateReceptionNor",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dateCreation",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dateTraitement",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "validationDateNor",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "codeOrga",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "dosVerrou",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "dateVerrou",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dosEnAttente",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "attentePA",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "teRetroactif",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "cdAgent",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Dossier",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "verification",
+      "relationshipName": "verification",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "titreExecutoire",
+      "relationshipName": "titreExec",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "statutDossier",
+      "relationshipName": "statut",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "procedure",
+      "relationshipName": "procedure",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "cibleDossierJour",
+      "relationshipName": "cible",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "etudeSolvabilite",
+      "relationshipName": "etude",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "penalite",
+      "relationshipName": "penalite",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "infosBancairesHisto",
+      "relationshipName": "infosBancairesHisto",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "etatDetteMois",
+      "relationshipName": "defaillance",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "personne",
+      "relationshipName": "debiteur",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "personne",
+      "relationshipName": "creancier",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

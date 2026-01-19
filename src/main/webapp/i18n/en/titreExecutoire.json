@@ -1,0 +1,27 @@
+{
+  "novaApp": {
+    "titreExecutoire": {
+      "home": {
+        "title": "Titre Executoires",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Titre Executoire",
+        "createOrEditLabel": "Create or edit a Titre Executoire",
+        "notFound": "No Titre Executoires found"
+      },
+      "created": "A new Titre Executoire is created with identifier {{ param }}",
+      "updated": "A Titre Executoire is updated with identifier {{ param }}",
+      "deleted": "A Titre Executoire is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Titre Executoire {{ id }}?"
+      },
+      "detail": {
+        "title": "Titre Executoire"
+      },
+      "id": "ID",
+      "userMaj": "User Maj",
+      "timeMaj": "Time Maj",
+      "numMaj": "Num Maj",
+      "dossier": "Dossier"
+    }
+  }
+}

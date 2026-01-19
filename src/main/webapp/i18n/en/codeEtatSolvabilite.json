@@ -1,0 +1,10 @@
+{
+  "novaApp": {
+    "CodeEtatSolvabilite": {
+      "null": "",
+      "NC": "NC",
+      "INS": "INS",
+      "SOL": "SOL"
+    }
+  }
+}

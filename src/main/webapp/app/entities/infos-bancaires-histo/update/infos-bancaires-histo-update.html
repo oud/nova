@@ -1,0 +1,146 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-infos-bancaires-histo-heading"
+        data-cy="InfosBancairesHistoCreateUpdateHeading"
+        jhiTranslate="novaApp.infosBancairesHisto.home.createOrEditLabel"
+      >
+        Create or edit a Infos Bancaires Histo
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.infosBancairesHisto.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_titulaireCompteDebite" jhiTranslate="novaApp.infosBancairesHisto.titulaireCompteDebite"
+            >Titulaire Compte Debite</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="titulaireCompteDebite"
+            id="field_titulaireCompteDebite"
+            data-cy="titulaireCompteDebite"
+            formControlName="titulaireCompteDebite"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_bic" jhiTranslate="novaApp.infosBancairesHisto.bic">Bic</label>
+          <input type="text" class="form-control" name="bic" id="field_bic" data-cy="bic" formControlName="bic" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_iban" jhiTranslate="novaApp.infosBancairesHisto.iban">Iban</label>
+          <input type="text" class="form-control" name="iban" id="field_iban" data-cy="iban" formControlName="iban" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_rumSepa" jhiTranslate="novaApp.infosBancairesHisto.rumSepa">Rum Sepa</label>
+          <input type="text" class="form-control" name="rumSepa" id="field_rumSepa" data-cy="rumSepa" formControlName="rumSepa" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dtSignatureSepa" jhiTranslate="novaApp.infosBancairesHisto.dtSignatureSepa"
+            >Dt Signature Sepa</label
+          >
+          <div class="input-group">
+            <input
+              id="field_dtSignatureSepa"
+              data-cy="dtSignatureSepa"
+              type="text"
+              class="form-control"
+              name="dtSignatureSepa"
+              ngbDatepicker
+              #dtSignatureSepaDp="ngbDatepicker"
+              formControlName="dtSignatureSepa"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dtSignatureSepaDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userCreation" jhiTranslate="novaApp.infosBancairesHisto.userCreation">User Creation</label>
+          <input
+            type="text"
+            class="form-control"
+            name="userCreation"
+            id="field_userCreation"
+            data-cy="userCreation"
+            formControlName="userCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeCreation" jhiTranslate="novaApp.infosBancairesHisto.timeCreation">Time Creation</label>
+          <input
+            type="time"
+            class="form-control"
+            name="timeCreation"
+            id="field_timeCreation"
+            data-cy="timeCreation"
+            formControlName="timeCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dossier" jhiTranslate="novaApp.infosBancairesHisto.dossier">Dossier</label>
+          <select
+            class="form-control"
+            id="field_dossier"
+            data-cy="dossier"
+            name="dossier"
+            formControlName="dossier"
+            [compareWith]="compareDossier"
+          >
+            <option [ngValue]="null"></option>
+            @for (dossierOption of dossiersSharedCollection(); track $index) {
+              <option [ngValue]="dossierOption">{{ dossierOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_personne" jhiTranslate="novaApp.infosBancairesHisto.personne">Personne</label>
+          <select
+            class="form-control"
+            id="field_personne"
+            data-cy="personne"
+            name="personne"
+            formControlName="personne"
+            [compareWith]="comparePersonne"
+          >
+            <option [ngValue]="null"></option>
+            @for (personneOption of personnesSharedCollection(); track $index) {
+              <option [ngValue]="personneOption">{{ personneOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

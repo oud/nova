@@ -1,0 +1,22 @@
+{
+  "novaApp": {
+    "CodeCible": {
+      "null": "",
+      "PERIODE_DEF": "PERIODE_DEF",
+      "VENTIL": "VENTIL",
+      "CORREC_VENTIL": "CORREC_VENTIL",
+      "REC_FORCE": "REC_FORCE",
+      "CLOT_PROC_DETTE": "CLOT_PROC_DETTE",
+      "SOLVA": "SOLVA",
+      "ACCORD_DEB": "ACCORD_DEB",
+      "MOTIF_ETA_DETTE": "MOTIF_ETA_DETTE",
+      "IMP_PENALITE": "IMP_PENALITE",
+      "ANN_PENALITE": "ANN_PENALITE",
+      "REM_PENALITE": "REM_PENALITE",
+      "ASFR_HORS_HISTO": "ASFR_HORS_HISTO",
+      "PAS_SOL": "PAS_SOL",
+      "PAS_INS_DEM": "PAS_INS_DEM",
+      "PAS_INS_ENC": "PAS_INS_ENC"
+    }
+  }
+}

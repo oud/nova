@@ -1,0 +1,60 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095830"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "motif",
+      "fieldType": "MotifVerif",
+      "fieldValues": "A_VERIFIER,A_VERIFIER_RJT,ENC_VERIF,REJETE,LIB_AUTO,VALIDE_NON_VERI,VALIDE"
+    },
+    {
+      "fieldName": "dateVerif",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dateEligible",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "scoreVerif",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "codeAgentVerif",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "cdAgent",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Verification",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

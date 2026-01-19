@@ -1,0 +1,14 @@
+{
+  "novaApp": {
+    "MotifVerif": {
+      "null": "",
+      "A_VERIFIER": "A_VERIFIER",
+      "A_VERIFIER_RJT": "A_VERIFIER_RJT",
+      "ENC_VERIF": "ENC_VERIF",
+      "REJETE": "REJETE",
+      "LIB_AUTO": "LIB_AUTO",
+      "VALIDE_NON_VERI": "VALIDE_NON_VERI",
+      "VALIDE": "VALIDE"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Dossier.
+    -->
+    <changeSet id="20260119095816-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="verification_id"
+                                 baseTableName="dossier"
+                                 constraintName="fk_dossier__verification_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="verification"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="debiteur_id"
+                                 baseTableName="dossier"
+                                 constraintName="fk_dossier__debiteur_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="personne"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="creancier_id"
+                                 baseTableName="dossier"
+                                 constraintName="fk_dossier__creancier_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="personne"
+                                 />
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,28 @@
+{
+  "novaApp": {
+    "etatDetteCreance": {
+      "home": {
+        "title": "Etat Dette Creances",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Etat Dette Creance",
+        "createOrEditLabel": "Create or edit a Etat Dette Creance",
+        "notFound": "No Etat Dette Creances found"
+      },
+      "created": "A new Etat Dette Creance is created with identifier {{ param }}",
+      "updated": "A Etat Dette Creance is updated with identifier {{ param }}",
+      "deleted": "A Etat Dette Creance is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Etat Dette Creance {{ id }}?"
+      },
+      "detail": {
+        "title": "Etat Dette Creance"
+      },
+      "id": "ID",
+      "typeCreance": "Type Creance",
+      "montantRecouvreInitial": "Montant Recouvre Initial",
+      "userCreation": "User Creation",
+      "timeCreation": "Time Creation",
+      "echeancier": "Echeancier"
+    }
+  }
+}

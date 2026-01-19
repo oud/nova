@@ -1,0 +1,76 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (infosBancairesHisto(); as infosBancairesHistoRef) {
+      <div>
+        <h2 data-cy="infosBancairesHistoDetailsHeading">
+          <span jhiTranslate="novaApp.infosBancairesHisto.detail.title">Infos Bancaires Histo</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ infosBancairesHistoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.infosBancairesHisto.titulaireCompteDebite">Titulaire Compte Debite</span></dt>
+          <dd>
+            <span>{{ infosBancairesHistoRef.titulaireCompteDebite }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.infosBancairesHisto.bic">Bic</span></dt>
+          <dd>
+            <span>{{ infosBancairesHistoRef.bic }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.infosBancairesHisto.iban">Iban</span></dt>
+          <dd>
+            <span>{{ infosBancairesHistoRef.iban }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.infosBancairesHisto.rumSepa">Rum Sepa</span></dt>
+          <dd>
+            <span>{{ infosBancairesHistoRef.rumSepa }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.infosBancairesHisto.dtSignatureSepa">Dt Signature Sepa</span></dt>
+          <dd>
+            <span>{{ infosBancairesHistoRef.dtSignatureSepa | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.infosBancairesHisto.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ infosBancairesHistoRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.infosBancairesHisto.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ infosBancairesHistoRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.infosBancairesHisto.dossier">Dossier</span></dt>
+          <dd>
+            @if (infosBancairesHisto()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', infosBancairesHisto()!.dossier?.id, 'view']">{{ infosBancairesHistoRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="novaApp.infosBancairesHisto.personne">Personne</span></dt>
+          <dd>
+            @if (infosBancairesHisto()!.personne) {
+              <div>
+                <a [routerLink]="['/personne', infosBancairesHisto()!.personne?.id, 'view']">{{ infosBancairesHistoRef.personne?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/infos-bancaires-histo', infosBancairesHistoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

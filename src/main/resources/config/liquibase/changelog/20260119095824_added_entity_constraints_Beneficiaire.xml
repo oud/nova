@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Beneficiaire.
+    -->
+    <changeSet id="20260119095824-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="titre_executoire_id"
+                                 baseTableName="beneficiaire"
+                                 constraintName="fk_beneficiaire__titre_executoire_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="titre_executoire"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="personne_id"
+                                 baseTableName="beneficiaire"
+                                 constraintName="fk_beneficiaire__personne_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="personne"
+                                 />
+    </changeSet>
+</databaseChangeLog>

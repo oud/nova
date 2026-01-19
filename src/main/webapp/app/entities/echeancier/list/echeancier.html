@@ -1,0 +1,264 @@
+<div>
+  <h2 id="page-heading" data-cy="EcheancierHeading">
+    <span jhiTranslate="novaApp.echeancier.home.title">Echeanciers</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.echeancier.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-echeancier"
+        [routerLink]="['/echeancier/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.echeancier.home.createLabel">Create a new Echeancier</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (echeanciers().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.echeancier.home.notFound">No Echeanciers found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montantRAV">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.montantRAV">Montant RAV</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montantPenalite">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.montantPenalite">Montant Penalite</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montantRFG">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.montantRFG">Montant RFG</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codeMotif">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.codeMotif">Code Motif</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="typeRemboursement">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.typeRemboursement">Type Remboursement</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codeMotifHorsDecret">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.codeMotifHorsDecret">Code Motif Hors Decret</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="premierVersement">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.premierVersement">Premier Versement</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="detteSupBMAF">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.detteSupBMAF">Dette Sup BMAF</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreationEcheancier">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.timeCreationEcheancier">Time Creation Echeancier</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.userMaj">User Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.timeMaj">Time Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="penalite.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.penalite">Penalite</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="etude.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.etude">Etude</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="procedure.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancier.procedure">Procedure</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (echeancier of echeanciers(); track trackId(echeancier)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/echeancier', echeancier.id, 'view']">{{ echeancier.id }}</a>
+              </td>
+              <td>{{ echeancier.montantRAV }}</td>
+              <td>{{ echeancier.montantPenalite }}</td>
+              <td>{{ echeancier.montantRFG }}</td>
+              <td [jhiTranslate]="'novaApp.MotifDette.' + (echeancier.codeMotif ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    NOUVEAU_TE: 'NOUVEAU_TE',
+                    PA_VERSEE: 'PA_VERSEE',
+                    FIN_DE_PA_ENF: 'FIN_DE_PA_ENF',
+                    INSOLVABILITE: 'INSOLVABILITE',
+                    REGUL_CPT: 'REGUL_CPT',
+                    DEFAUT_PAI: 'DEFAUT_PAI',
+                    MODIF_SOLVA: 'MODIF_SOLVA',
+                    DECES_ENF: 'DECES_ENF',
+                    DECES_CRE: 'DECES_CRE',
+                    CHGT_SITFAM: 'CHGT_SITFAM',
+                    CHGT_SITENF: 'CHGT_SITENF',
+                    PENALITE_PROC: 'PENALITE_PROC',
+                    ANN_PENALITE: 'ANN_PENALITE',
+                    AUCUN: 'AUCUN',
+                    CONSTAT_SOLVA: 'CONSTAT_SOLVA',
+                    TE_RETROACTIF: 'TE_RETROACTIF',
+                    MAINT_DEF_AMIAB: 'MAINT_DEF_AMIAB',
+                    DEF_AVANT_IF: 'DEF_AVANT_IF',
+                    SIGNALT_IMPAYES: 'SIGNALT_IMPAYES',
+                    AUTRE_MOTIF: 'AUTRE_MOTIF',
+                    PENALITE_SEULE: 'PENALITE_SEULE',
+                    AJOUT_ENFANT: 'AJOUT_ENFANT',
+                  }[echeancier.codeMotif ?? 'null']
+                }}
+              </td>
+              <td [jhiTranslate]="'novaApp.TypeRemboursement.' + (echeancier.typeRemboursement ?? 'null')">
+                {{
+                  { null: '', INTEGRAL: 'INTEGRAL', MENSUEL: 'MENSUEL', HORS_DECRET: 'HORS_DECRET' }[echeancier.typeRemboursement ?? 'null']
+                }}
+              </td>
+              <td [jhiTranslate]="'novaApp.CodeMotifHorsDecret.' + (echeancier.codeMotifHorsDecret ?? 'null')">
+                {{ { null: '', MOTIF_1: 'MOTIF_1', MOTIF_2: 'MOTIF_2', MOTIF_3: 'MOTIF_3' }[echeancier.codeMotifHorsDecret ?? 'null'] }}
+              </td>
+              <td>{{ echeancier.premierVersement }}</td>
+              <td>{{ echeancier.detteSupBMAF }}</td>
+              <td>{{ echeancier.timeCreationEcheancier }}</td>
+              <td>{{ echeancier.userMaj }}</td>
+              <td>{{ echeancier.timeMaj }}</td>
+              <td>{{ echeancier.numMaj }}</td>
+              <td>
+                @if (echeancier.penalite) {
+                  <div>
+                    <a [routerLink]="['/penalite', echeancier.penalite.id, 'view']">{{ echeancier.penalite.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (echeancier.etude) {
+                  <div>
+                    <a [routerLink]="['/etude-solvabilite', echeancier.etude.id, 'view']">{{ echeancier.etude.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (echeancier.procedure) {
+                  <div>
+                    <a [routerLink]="['/procedure', echeancier.procedure.id, 'view']">{{ echeancier.procedure.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/echeancier', echeancier.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/echeancier', echeancier.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(echeancier)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (echeanciers().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

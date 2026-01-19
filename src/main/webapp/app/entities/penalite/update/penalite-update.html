@@ -1,0 +1,293 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-penalite-heading" data-cy="PenaliteCreateUpdateHeading" jhiTranslate="novaApp.penalite.home.createOrEditLabel">
+        Create or edit a Penalite
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.penalite.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_mtImplante" jhiTranslate="novaApp.penalite.mtImplante">Mt Implante</label>
+          <input
+            type="number"
+            class="form-control"
+            name="mtImplante"
+            id="field_mtImplante"
+            data-cy="mtImplante"
+            formControlName="mtImplante"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_mtRemise" jhiTranslate="novaApp.penalite.mtRemise">Mt Remise</label>
+          <input type="number" class="form-control" name="mtRemise" id="field_mtRemise" data-cy="mtRemise" formControlName="mtRemise" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_solde" jhiTranslate="novaApp.penalite.solde">Solde</label>
+          <input type="number" class="form-control" name="solde" id="field_solde" data-cy="solde" formControlName="solde" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dtPenalite" jhiTranslate="novaApp.penalite.dtPenalite">Dt Penalite</label>
+          <div class="input-group">
+            <input
+              id="field_dtPenalite"
+              data-cy="dtPenalite"
+              type="text"
+              class="form-control"
+              name="dtPenalite"
+              ngbDatepicker
+              #dtPenaliteDp="ngbDatepicker"
+              formControlName="dtPenalite"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dtPenaliteDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dtLimite" jhiTranslate="novaApp.penalite.dtLimite">Dt Limite</label>
+          <div class="input-group">
+            <input
+              id="field_dtLimite"
+              data-cy="dtLimite"
+              type="text"
+              class="form-control"
+              name="dtLimite"
+              ngbDatepicker
+              #dtLimiteDp="ngbDatepicker"
+              formControlName="dtLimite"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dtLimiteDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dtRecours" jhiTranslate="novaApp.penalite.dtRecours">Dt Recours</label>
+          <div class="input-group">
+            <input
+              id="field_dtRecours"
+              data-cy="dtRecours"
+              type="text"
+              class="form-control"
+              name="dtRecours"
+              ngbDatepicker
+              #dtRecoursDp="ngbDatepicker"
+              formControlName="dtRecours"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dtRecoursDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_motifRemise" jhiTranslate="novaApp.penalite.motifRemise">Motif Remise</label>
+          <select class="form-control" name="motifRemise" formControlName="motifRemise" id="field_motifRemise" data-cy="motifRemise">
+            <option [ngValue]="null">{{ 'novaApp.CodeMotifRemisePenalite.null' | translate }}</option>
+            @for (codeMotifRemisePenalite of codeMotifRemisePenaliteValues; track $index) {
+              <option [value]="codeMotifRemisePenalite">
+                {{ 'novaApp.CodeMotifRemisePenalite.' + codeMotifRemisePenalite | translate }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_commentaireRemise" jhiTranslate="novaApp.penalite.commentaireRemise"
+            >Commentaire Remise</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="commentaireRemise"
+            id="field_commentaireRemise"
+            data-cy="commentaireRemise"
+            formControlName="commentaireRemise"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dtDecisionRemise" jhiTranslate="novaApp.penalite.dtDecisionRemise">Dt Decision Remise</label>
+          <div class="input-group">
+            <input
+              id="field_dtDecisionRemise"
+              data-cy="dtDecisionRemise"
+              type="text"
+              class="form-control"
+              name="dtDecisionRemise"
+              ngbDatepicker
+              #dtDecisionRemiseDp="ngbDatepicker"
+              formControlName="dtDecisionRemise"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dtDecisionRemiseDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_accordRemise" jhiTranslate="novaApp.penalite.accordRemise">Accord Remise</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="accordRemise"
+            id="field_accordRemise"
+            data-cy="accordRemise"
+            formControlName="accordRemise"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dtAnnulation" jhiTranslate="novaApp.penalite.dtAnnulation">Dt Annulation</label>
+          <div class="input-group">
+            <input
+              id="field_dtAnnulation"
+              data-cy="dtAnnulation"
+              type="text"
+              class="form-control"
+              name="dtAnnulation"
+              ngbDatepicker
+              #dtAnnulationDp="ngbDatepicker"
+              formControlName="dtAnnulation"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dtAnnulationDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_motifAnnulation" jhiTranslate="novaApp.penalite.motifAnnulation">Motif Annulation</label>
+          <select
+            class="form-control"
+            name="motifAnnulation"
+            formControlName="motifAnnulation"
+            id="field_motifAnnulation"
+            data-cy="motifAnnulation"
+          >
+            <option [ngValue]="null">{{ 'novaApp.CodeMotifAnnulationPenalite.null' | translate }}</option>
+            @for (codeMotifAnnulationPenalite of codeMotifAnnulationPenaliteValues; track $index) {
+              <option [value]="codeMotifAnnulationPenalite">
+                {{ 'novaApp.CodeMotifAnnulationPenalite.' + codeMotifAnnulationPenalite | translate }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_commentaireAnnulation" jhiTranslate="novaApp.penalite.commentaireAnnulation"
+            >Commentaire Annulation</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="commentaireAnnulation"
+            id="field_commentaireAnnulation"
+            data-cy="commentaireAnnulation"
+            formControlName="commentaireAnnulation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dtAnnulationRemise" jhiTranslate="novaApp.penalite.dtAnnulationRemise"
+            >Dt Annulation Remise</label
+          >
+          <div class="input-group">
+            <input
+              id="field_dtAnnulationRemise"
+              data-cy="dtAnnulationRemise"
+              type="text"
+              class="form-control"
+              name="dtAnnulationRemise"
+              ngbDatepicker
+              #dtAnnulationRemiseDp="ngbDatepicker"
+              formControlName="dtAnnulationRemise"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dtAnnulationRemiseDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cdAgent" jhiTranslate="novaApp.penalite.cdAgent">Cd Agent</label>
+          <input type="text" class="form-control" name="cdAgent" id="field_cdAgent" data-cy="cdAgent" formControlName="cdAgent" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userCreation" jhiTranslate="novaApp.penalite.userCreation">User Creation</label>
+          <input
+            type="text"
+            class="form-control"
+            name="userCreation"
+            id="field_userCreation"
+            data-cy="userCreation"
+            formControlName="userCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeCreation" jhiTranslate="novaApp.penalite.timeCreation">Time Creation</label>
+          <input
+            type="time"
+            class="form-control"
+            name="timeCreation"
+            id="field_timeCreation"
+            data-cy="timeCreation"
+            formControlName="timeCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userMaj" jhiTranslate="novaApp.penalite.userMaj">User Maj</label>
+          <input type="text" class="form-control" name="userMaj" id="field_userMaj" data-cy="userMaj" formControlName="userMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeMaj" jhiTranslate="novaApp.penalite.timeMaj">Time Maj</label>
+          <input type="time" class="form-control" name="timeMaj" id="field_timeMaj" data-cy="timeMaj" formControlName="timeMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numMaj" jhiTranslate="novaApp.penalite.numMaj">Num Maj</label>
+          <input type="number" class="form-control" name="numMaj" id="field_numMaj" data-cy="numMaj" formControlName="numMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dossier" jhiTranslate="novaApp.penalite.dossier">Dossier</label>
+          <select
+            class="form-control"
+            id="field_dossier"
+            data-cy="dossier"
+            name="dossier"
+            formControlName="dossier"
+            [compareWith]="compareDossier"
+          >
+            <option [ngValue]="null"></option>
+            @for (dossierOption of dossiersSharedCollection(); track $index) {
+              <option [ngValue]="dossierOption">{{ dossierOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
