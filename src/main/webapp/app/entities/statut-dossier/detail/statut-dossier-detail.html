@@ -1,0 +1,115 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (statutDossier(); as statutDossierRef) {
+      <div>
+        <h2 data-cy="statutDossierDetailsHeading"><span jhiTranslate="novaApp.statutDossier.detail.title">Statut Dossier</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ statutDossierRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.dateDebut">Date Debut</span></dt>
+          <dd>
+            <span>{{ statutDossierRef.dateDebut }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.dateFin">Date Fin</span></dt>
+          <dd>
+            <span>{{ statutDossierRef.dateFin }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.codeStatut">Code Statut</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.DossierStatut.' + (statutDossierRef.codeStatut ?? 'null')">{{
+              { null: '', INI: 'INI', TRT: 'TRT', ATT: 'ATT', ENC: 'ENC', SUS: 'SUS', CLO: 'CLO', SOMMEIL: 'SOMMEIL' }[
+                statutDossierRef.codeStatut ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.motif">Motif</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.StatutDossierMotif.' + (statutDossierRef.motif ?? 'null')">{{
+              {
+                null: '',
+                INSOLVABILITE: 'INSOLVABILITE',
+                IMP_ABS: 'IMP_ABS',
+                DECES: 'DECES',
+                DETTE_SOLDEE: 'DETTE_SOLDEE',
+                DETTE_PRESCRITE: 'DETTE_PRESCRITE',
+                FDS_INSAISIS: 'FDS_INSAISIS',
+                ABDN_CREANCIER: 'ABDN_CREANCIER',
+                ABSENCE_REPONSE: 'ABSENCE_REPONSE',
+                ERREUR_CAF: 'ERREUR_CAF',
+                MED_FAM: 'MED_FAM',
+                REV_PA_EN_COURS: 'REV_PA_EN_COURS',
+                PALIER_PA: 'PALIER_PA',
+                ECHEANCIER: 'ECHEANCIER',
+                PALIER_ATRAITER: 'PALIER_ATRAITER',
+                REOUVERTURE: 'REOUVERTURE',
+                CLO_SYS_ANT: 'CLO_SYS_ANT',
+                IF_ACTIVE: 'IF_ACTIVE',
+                PENALITE: 'PENALITE',
+                DEFAIL_TECHNIQ: 'DEFAIL_TECHNIQ',
+                CLO_PRO_MANU: 'CLO_PRO_MANU',
+                VERS_SUP_DUES: 'VERS_SUP_DUES',
+                CHT_COUPLE_ISO: 'CHT_COUPLE_ISO',
+                CHT_ISO_COUPLE: 'CHT_ISO_COUPLE',
+                ENF_A_CHARGE: 'ENF_A_CHARGE',
+                ENF_FIN_CHARGE: 'ENF_FIN_CHARGE',
+                DECES_ENFANT: 'DECES_ENFANT',
+                DEPART_ENFANT: 'DEPART_ENFANT',
+                DECES_CREANCIER: 'DECES_CREANCIER',
+                DECES_DEBITEUR: 'DECES_DEBITEUR',
+              }[statutDossierRef.motif ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.cdAgent">Cd Agent</span></dt>
+          <dd>
+            <span>{{ statutDossierRef.cdAgent }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ statutDossierRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ statutDossierRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ statutDossierRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ statutDossierRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ statutDossierRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.statutDossier.dossier">Dossier</span></dt>
+          <dd>
+            @if (statutDossier()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', statutDossier()!.dossier?.id, 'view']">{{ statutDossierRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/statut-dossier', statutDossierRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

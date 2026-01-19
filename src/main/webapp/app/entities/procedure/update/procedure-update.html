@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-procedure-heading" data-cy="ProcedureCreateUpdateHeading" jhiTranslate="novaApp.procedure.home.createOrEditLabel">
+        Create or edit a Procedure
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.procedure.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_rang" jhiTranslate="novaApp.procedure.rang">Rang</label>
+          <input type="number" class="form-control" name="rang" id="field_rang" data-cy="rang" formControlName="rang" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_nature" jhiTranslate="novaApp.procedure.nature">Nature</label>
+          <select class="form-control" name="nature" formControlName="nature" id="field_nature" data-cy="nature">
+            <option [ngValue]="null">{{ 'novaApp.ProcedureNature.null' | translate }}</option>
+            @for (procedureNature of procedureNatureValues; track $index) {
+              <option [value]="procedureNature">{{ 'novaApp.ProcedureNature.' + procedureNature | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateInit" jhiTranslate="novaApp.procedure.dateInit">Date Init</label>
+          <div class="input-group">
+            <input
+              id="field_dateInit"
+              data-cy="dateInit"
+              type="text"
+              class="form-control"
+              name="dateInit"
+              ngbDatepicker
+              #dateInitDp="ngbDatepicker"
+              formControlName="dateInit"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateInitDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateSusp" jhiTranslate="novaApp.procedure.dateSusp">Date Susp</label>
+          <div class="input-group">
+            <input
+              id="field_dateSusp"
+              data-cy="dateSusp"
+              type="text"
+              class="form-control"
+              name="dateSusp"
+              ngbDatepicker
+              #dateSuspDp="ngbDatepicker"
+              formControlName="dateSusp"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateSuspDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateCloture" jhiTranslate="novaApp.procedure.dateCloture">Date Cloture</label>
+          <div class="input-group">
+            <input
+              id="field_dateCloture"
+              data-cy="dateCloture"
+              type="text"
+              class="form-control"
+              name="dateCloture"
+              ngbDatepicker
+              #dateClotureDp="ngbDatepicker"
+              formControlName="dateCloture"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateClotureDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userMaj" jhiTranslate="novaApp.procedure.userMaj">User Maj</label>
+          <input type="text" class="form-control" name="userMaj" id="field_userMaj" data-cy="userMaj" formControlName="userMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeMaj" jhiTranslate="novaApp.procedure.timeMaj">Time Maj</label>
+          <input type="time" class="form-control" name="timeMaj" id="field_timeMaj" data-cy="timeMaj" formControlName="timeMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numMaj" jhiTranslate="novaApp.procedure.numMaj">Num Maj</label>
+          <input type="number" class="form-control" name="numMaj" id="field_numMaj" data-cy="numMaj" formControlName="numMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dossier" jhiTranslate="novaApp.procedure.dossier">Dossier</label>
+          <select
+            class="form-control"
+            id="field_dossier"
+            data-cy="dossier"
+            name="dossier"
+            formControlName="dossier"
+            [compareWith]="compareDossier"
+          >
+            <option [ngValue]="null"></option>
+            @for (dossierOption of dossiersSharedCollection(); track $index) {
+              <option [ngValue]="dossierOption">{{ dossierOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

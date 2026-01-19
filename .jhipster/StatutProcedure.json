@@ -1,0 +1,73 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095832"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "statut",
+      "fieldType": "ProcedureStatut",
+      "fieldValues": "A_INITIALISER,INITIALISE,ATT_PAIEMENT,EN_COURS,A_TRAITER,DEFAILLANCE,SUSPENDU,A_CLOTURER,CLOTURE,DELAI_DEPASSE"
+    },
+    {
+      "fieldName": "motif",
+      "fieldType": "ProcedureMotif",
+      "fieldValues": "DETTE_SOLDEE,PAS_REC_FORCE,DETTE_PRESCRITE,FDS_INSAISIS,ABDN_CREANCIER,REV_PA_EN_COURS,REG_DOS_EN_CRS,ATT_JUSTIF,ERREUR_CAF,DECES,FIN_PA_DUE,INSOLVABILITE,ANN_REM_PEN"
+    },
+    {
+      "fieldName": "dateDebut",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dateFin",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "commentaire",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "motifDetailCloPro",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "flagIfEnCours",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "flagEnvoiCourrier",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "cdAgent",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "StatutProcedure",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

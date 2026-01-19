@@ -1,0 +1,163 @@
+<div>
+  <h2 id="page-heading" data-cy="BeneficiaireHeading">
+    <span jhiTranslate="novaApp.beneficiaire.home.title">Beneficiaires</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.beneficiaire.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-beneficiaire"
+        [routerLink]="['/beneficiaire/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.beneficiaire.home.createLabel">Create a new Beneficiaire</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (beneficiaires().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.beneficiaire.home.notFound">No Beneficiaires found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montantBasePA">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.beneficiaire.montantBasePA">Montant Base PA</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateSortie">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.beneficiaire.dateSortie">Date Sortie</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.beneficiaire.userMaj">User Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.beneficiaire.timeMaj">Time Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.beneficiaire.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="titreExecutoire.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.beneficiaire.titreExecutoire">Titre Executoire</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="personne.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.beneficiaire.personne">Personne</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (beneficiaire of beneficiaires(); track trackId(beneficiaire)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/beneficiaire', beneficiaire.id, 'view']">{{ beneficiaire.id }}</a>
+              </td>
+              <td>{{ beneficiaire.montantBasePA }}</td>
+              <td>{{ beneficiaire.dateSortie | formatMediumDate }}</td>
+              <td>{{ beneficiaire.userMaj }}</td>
+              <td>{{ beneficiaire.timeMaj }}</td>
+              <td>{{ beneficiaire.numMaj }}</td>
+              <td>
+                @if (beneficiaire.titreExecutoire) {
+                  <div>
+                    <a [routerLink]="['/titre-executoire', beneficiaire.titreExecutoire.id, 'view']">{{
+                      beneficiaire.titreExecutoire.id
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (beneficiaire.personne) {
+                  <div>
+                    <a [routerLink]="['/personne', beneficiaire.personne.id, 'view']">{{ beneficiaire.personne.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/beneficiaire', beneficiaire.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/beneficiaire', beneficiaire.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(beneficiaire)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (beneficiaires().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

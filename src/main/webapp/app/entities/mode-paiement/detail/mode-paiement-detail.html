@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (modePaiement(); as modePaiementRef) {
+      <div>
+        <h2 data-cy="modePaiementDetailsHeading"><span jhiTranslate="novaApp.modePaiement.detail.title">Mode Paiement</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ modePaiementRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.modePaiement.code">Code</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.ModalitePaiement.' + (modePaiementRef.code ?? 'null')">{{
+              { null: '', PRELEVEMENT: 'PRELEVEMENT', VIREMENT: 'VIREMENT', CHEQUE: 'CHEQUE', INCONNU: 'INCONNU' }[
+                modePaiementRef.code ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.modePaiement.dateEffet">Date Effet</span></dt>
+          <dd>
+            <span>{{ modePaiementRef.dateEffet | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.modePaiement.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ modePaiementRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.modePaiement.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ modePaiementRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.modePaiement.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ modePaiementRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.modePaiement.dossier">Dossier</span></dt>
+          <dd>
+            @if (modePaiement()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', modePaiement()!.dossier?.id, 'view']">{{ modePaiementRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="novaApp.modePaiement.procedure">Procedure</span></dt>
+          <dd>
+            @if (modePaiement()!.procedure) {
+              <div>
+                <a [routerLink]="['/procedure', modePaiement()!.procedure?.id, 'view']">{{ modePaiementRef.procedure?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/mode-paiement', modePaiementRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,118 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-beneficiaire-heading"
+        data-cy="BeneficiaireCreateUpdateHeading"
+        jhiTranslate="novaApp.beneficiaire.home.createOrEditLabel"
+      >
+        Create or edit a Beneficiaire
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.beneficiaire.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_montantBasePA" jhiTranslate="novaApp.beneficiaire.montantBasePA">Montant Base PA</label>
+          <input
+            type="number"
+            class="form-control"
+            name="montantBasePA"
+            id="field_montantBasePA"
+            data-cy="montantBasePA"
+            formControlName="montantBasePA"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateSortie" jhiTranslate="novaApp.beneficiaire.dateSortie">Date Sortie</label>
+          <div class="input-group">
+            <input
+              id="field_dateSortie"
+              data-cy="dateSortie"
+              type="text"
+              class="form-control"
+              name="dateSortie"
+              ngbDatepicker
+              #dateSortieDp="ngbDatepicker"
+              formControlName="dateSortie"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateSortieDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userMaj" jhiTranslate="novaApp.beneficiaire.userMaj">User Maj</label>
+          <input type="text" class="form-control" name="userMaj" id="field_userMaj" data-cy="userMaj" formControlName="userMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeMaj" jhiTranslate="novaApp.beneficiaire.timeMaj">Time Maj</label>
+          <input type="time" class="form-control" name="timeMaj" id="field_timeMaj" data-cy="timeMaj" formControlName="timeMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numMaj" jhiTranslate="novaApp.beneficiaire.numMaj">Num Maj</label>
+          <input type="number" class="form-control" name="numMaj" id="field_numMaj" data-cy="numMaj" formControlName="numMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_titreExecutoire" jhiTranslate="novaApp.beneficiaire.titreExecutoire">Titre Executoire</label>
+          <select
+            class="form-control"
+            id="field_titreExecutoire"
+            data-cy="titreExecutoire"
+            name="titreExecutoire"
+            formControlName="titreExecutoire"
+            [compareWith]="compareTitreExecutoire"
+          >
+            <option [ngValue]="null"></option>
+            @for (titreExecutoireOption of titreExecutoiresSharedCollection(); track $index) {
+              <option [ngValue]="titreExecutoireOption">{{ titreExecutoireOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_personne" jhiTranslate="novaApp.beneficiaire.personne">Personne</label>
+          <select
+            class="form-control"
+            id="field_personne"
+            data-cy="personne"
+            name="personne"
+            formControlName="personne"
+            [compareWith]="comparePersonne"
+          >
+            <option [ngValue]="null"></option>
+            @for (personneOption of personnesSharedCollection(); track $index) {
+              <option [ngValue]="personneOption">{{ personneOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

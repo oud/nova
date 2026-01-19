@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (procedure(); as procedureRef) {
+      <div>
+        <h2 data-cy="procedureDetailsHeading"><span jhiTranslate="novaApp.procedure.detail.title">Procedure</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ procedureRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.procedure.rang">Rang</span></dt>
+          <dd>
+            <span>{{ procedureRef.rang }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.procedure.nature">Nature</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.ProcedureNature.' + (procedureRef.nature ?? 'null')">{{
+              {
+                null: '',
+                PROC_AMIABLE: 'PROC_AMIABLE',
+                PAIEMENT_DIRECT: 'PAIEMENT_DIRECT',
+                SAISIE_REMU: 'SAISIE_REMU',
+                RCV_PUBLIC: 'RCV_PUBLIC',
+                SAISIE_PRESTA: 'SAISIE_PRESTA',
+                PROC_JEX: 'PROC_JEX',
+                MIN_AFF_ETR: 'MIN_AFF_ETR',
+                MIN_JUSTICE: 'MIN_JUSTICE',
+              }[procedureRef.nature ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.procedure.dateInit">Date Init</span></dt>
+          <dd>
+            <span>{{ procedureRef.dateInit | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.procedure.dateSusp">Date Susp</span></dt>
+          <dd>
+            <span>{{ procedureRef.dateSusp | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.procedure.dateCloture">Date Cloture</span></dt>
+          <dd>
+            <span>{{ procedureRef.dateCloture | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.procedure.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ procedureRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.procedure.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ procedureRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.procedure.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ procedureRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.procedure.dossier">Dossier</span></dt>
+          <dd>
+            @if (procedure()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', procedure()!.dossier?.id, 'view']">{{ procedureRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/procedure', procedureRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

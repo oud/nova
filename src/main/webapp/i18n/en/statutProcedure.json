@@ -1,0 +1,38 @@
+{
+  "novaApp": {
+    "statutProcedure": {
+      "home": {
+        "title": "Statut Procedures",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Statut Procedure",
+        "createOrEditLabel": "Create or edit a Statut Procedure",
+        "notFound": "No Statut Procedures found"
+      },
+      "created": "A new Statut Procedure is created with identifier {{ param }}",
+      "updated": "A Statut Procedure is updated with identifier {{ param }}",
+      "deleted": "A Statut Procedure is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Statut Procedure {{ id }}?"
+      },
+      "detail": {
+        "title": "Statut Procedure"
+      },
+      "id": "ID",
+      "statut": "Statut",
+      "motif": "Motif",
+      "dateDebut": "Date Debut",
+      "dateFin": "Date Fin",
+      "commentaire": "Commentaire",
+      "motifDetailCloPro": "Motif Detail Clo Pro",
+      "flagIfEnCours": "Flag If En Cours",
+      "flagEnvoiCourrier": "Flag Envoi Courrier",
+      "cdAgent": "Cd Agent",
+      "userCreation": "User Creation",
+      "timeCreation": "Time Creation",
+      "userMaj": "User Maj",
+      "timeMaj": "Time Maj",
+      "numMaj": "Num Maj",
+      "procedure": "Procedure"
+    }
+  }
+}

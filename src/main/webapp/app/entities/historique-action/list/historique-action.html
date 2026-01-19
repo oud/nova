@@ -1,0 +1,235 @@
+<div>
+  <h2 id="page-heading" data-cy="HistoriqueActionHeading">
+    <span jhiTranslate="novaApp.historiqueAction.home.title">Historique Actions</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.historiqueAction.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-historique-action"
+        [routerLink]="['/historique-action/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.historiqueAction.home.createLabel">Create a new Historique Action</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (historiqueActions().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.historiqueAction.home.notFound">No Historique Actions found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codeOrga">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.codeOrga">Code Orga</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="libelle">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.libelle">Libelle</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="detail">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.detail">Detail</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="valeurAv">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.valeurAv">Valeur Av</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="valeurAp">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.valeurAp">Valeur Ap</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="date">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.date">Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="origine">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.origine">Origine</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cdAgent">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.cdAgent">Cd Agent</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.userCreation">User Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.timeCreation">Time Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.userMaj">User Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.timeMaj">Time Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dossier.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.dossier">Dossier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="demarche.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.historiqueAction.demarche">Demarche</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (historiqueAction of historiqueActions(); track trackId(historiqueAction)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/historique-action', historiqueAction.id, 'view']">{{ historiqueAction.id }}</a>
+              </td>
+              <td>{{ historiqueAction.codeOrga }}</td>
+              <td>{{ historiqueAction.libelle }}</td>
+              <td>{{ historiqueAction.detail }}</td>
+              <td>{{ historiqueAction.valeurAv }}</td>
+              <td>{{ historiqueAction.valeurAp }}</td>
+              <td>{{ historiqueAction.date }}</td>
+              <td [jhiTranslate]="'novaApp.OrigineAction.' + (historiqueAction.origine ?? 'null')">
+                {{ { null: '', REC: 'REC', EUA: 'EUA', IF: 'IF' }[historiqueAction.origine ?? 'null'] }}
+              </td>
+              <td>{{ historiqueAction.cdAgent }}</td>
+              <td>{{ historiqueAction.userCreation }}</td>
+              <td>{{ historiqueAction.timeCreation }}</td>
+              <td>{{ historiqueAction.userMaj }}</td>
+              <td>{{ historiqueAction.timeMaj }}</td>
+              <td>{{ historiqueAction.numMaj }}</td>
+              <td>
+                @if (historiqueAction.dossier) {
+                  <div>
+                    <a [routerLink]="['/dossier', historiqueAction.dossier.id, 'view']">{{ historiqueAction.dossier.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (historiqueAction.demarche) {
+                  <div>
+                    <a [routerLink]="['/demarche', historiqueAction.demarche.id, 'view']">{{ historiqueAction.demarche.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/historique-action', historiqueAction.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/historique-action', historiqueAction.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(historiqueAction)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (historiqueActions().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

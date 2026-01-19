@@ -1,0 +1,48 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095836"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "mois",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "codeEtat",
+      "fieldType": "CodeEtatSolvabilite",
+      "fieldValues": "NC,INS,SOL"
+    },
+    {
+      "fieldName": "cdAgent",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "MoisSolvabilite",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

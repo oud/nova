@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity InfosBancairesHisto.
+    -->
+    <changeSet id="20260119095837-1" author="jhipster">
+        <createTable tableName="infos_bancaires_histo">
+            <column name="id" type="bigint" autoIncrement="true" startWith="1500">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="titulaire_compte_debite" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="bic" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="iban" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="rum_sepa" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="dt_signature_sepa" type="date">
+                <constraints nullable="true" />
+            </column>
+            <column name="user_creation" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="time_creation" type="${timeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="dossier_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="personne_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20260119095837-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/infos_bancaires_histo.csv"
+                  separator=";"
+                  tableName="infos_bancaires_histo"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="titulaire_compte_debite" type="string"/>
+            <column name="bic" type="string"/>
+            <column name="iban" type="string"/>
+            <column name="rum_sepa" type="string"/>
+            <column name="dt_signature_sepa" type="date"/>
+            <column name="user_creation" type="string"/>
+            <column name="time_creation" type="time"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

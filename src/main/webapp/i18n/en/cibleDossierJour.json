@@ -1,0 +1,28 @@
+{
+  "novaApp": {
+    "cibleDossierJour": {
+      "home": {
+        "title": "Cible Dossier Jours",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Cible Dossier Jour",
+        "createOrEditLabel": "Create or edit a Cible Dossier Jour",
+        "notFound": "No Cible Dossier Jours found"
+      },
+      "created": "A new Cible Dossier Jour is created with identifier {{ param }}",
+      "updated": "A Cible Dossier Jour is updated with identifier {{ param }}",
+      "deleted": "A Cible Dossier Jour is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Cible Dossier Jour {{ id }}?"
+      },
+      "detail": {
+        "title": "Cible Dossier Jour"
+      },
+      "id": "ID",
+      "code": "Code",
+      "userMaj": "User Maj",
+      "majDate": "Maj Date",
+      "numMaj": "Num Maj",
+      "dossier": "Dossier"
+    }
+  }
+}

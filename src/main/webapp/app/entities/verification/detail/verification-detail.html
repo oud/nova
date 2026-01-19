@@ -1,0 +1,85 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (verification(); as verificationRef) {
+      <div>
+        <h2 data-cy="verificationDetailsHeading"><span jhiTranslate="novaApp.verification.detail.title">Verification</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ verificationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.motif">Motif</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.MotifVerif.' + (verificationRef.motif ?? 'null')">{{
+              {
+                null: '',
+                A_VERIFIER: 'A_VERIFIER',
+                A_VERIFIER_RJT: 'A_VERIFIER_RJT',
+                ENC_VERIF: 'ENC_VERIF',
+                REJETE: 'REJETE',
+                LIB_AUTO: 'LIB_AUTO',
+                VALIDE_NON_VERI: 'VALIDE_NON_VERI',
+                VALIDE: 'VALIDE',
+              }[verificationRef.motif ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.dateVerif">Date Verif</span></dt>
+          <dd>
+            <span>{{ verificationRef.dateVerif | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.dateEligible">Date Eligible</span></dt>
+          <dd>
+            <span>{{ verificationRef.dateEligible | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.scoreVerif">Score Verif</span></dt>
+          <dd>
+            <span>{{ verificationRef.scoreVerif }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.codeAgentVerif">Code Agent Verif</span></dt>
+          <dd>
+            <span>{{ verificationRef.codeAgentVerif }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.cdAgent">Cd Agent</span></dt>
+          <dd>
+            <span>{{ verificationRef.cdAgent }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ verificationRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ verificationRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ verificationRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ verificationRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.verification.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ verificationRef.numMaj }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/verification', verificationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

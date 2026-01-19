@@ -1,0 +1,54 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095822"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "mois",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "montantPADu",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "montantPAVerse",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "montantASFR",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "asfrSaisie",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "EtatDetteMois",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "echeancier",
+      "relationshipName": "echeancier",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

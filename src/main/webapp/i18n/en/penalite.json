@@ -1,0 +1,44 @@
+{
+  "novaApp": {
+    "penalite": {
+      "home": {
+        "title": "Penalites",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Penalite",
+        "createOrEditLabel": "Create or edit a Penalite",
+        "notFound": "No Penalites found"
+      },
+      "created": "A new Penalite is created with identifier {{ param }}",
+      "updated": "A Penalite is updated with identifier {{ param }}",
+      "deleted": "A Penalite is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Penalite {{ id }}?"
+      },
+      "detail": {
+        "title": "Penalite"
+      },
+      "id": "ID",
+      "mtImplante": "Mt Implante",
+      "mtRemise": "Mt Remise",
+      "solde": "Solde",
+      "dtPenalite": "Dt Penalite",
+      "dtLimite": "Dt Limite",
+      "dtRecours": "Dt Recours",
+      "motifRemise": "Motif Remise",
+      "commentaireRemise": "Commentaire Remise",
+      "dtDecisionRemise": "Dt Decision Remise",
+      "accordRemise": "Accord Remise",
+      "dtAnnulation": "Dt Annulation",
+      "motifAnnulation": "Motif Annulation",
+      "commentaireAnnulation": "Commentaire Annulation",
+      "dtAnnulationRemise": "Dt Annulation Remise",
+      "cdAgent": "Cd Agent",
+      "userCreation": "User Creation",
+      "timeCreation": "Time Creation",
+      "userMaj": "User Maj",
+      "timeMaj": "Time Maj",
+      "numMaj": "Num Maj",
+      "dossier": "Dossier"
+    }
+  }
+}

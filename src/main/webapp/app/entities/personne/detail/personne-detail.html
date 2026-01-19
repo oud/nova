@@ -1,0 +1,92 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (personne(); as personneRef) {
+      <div>
+        <h2 data-cy="personneDetailsHeading"><span jhiTranslate="novaApp.personne.detail.title">Personne</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ personneRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.nir">Nir</span></dt>
+          <dd>
+            <span>{{ personneRef.nir }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.cleNir">Cle Nir</span></dt>
+          <dd>
+            <span>{{ personneRef.cleNir }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.numAllocCristal">Num Alloc Cristal</span></dt>
+          <dd>
+            <span>{{ personneRef.numAllocCristal }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.numPersCristal">Num Pers Cristal</span></dt>
+          <dd>
+            <span>{{ personneRef.numPersCristal }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.cdOrganisme">Cd Organisme</span></dt>
+          <dd>
+            <span>{{ personneRef.cdOrganisme }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.typeOrganisme">Type Organisme</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.OrganismeRattachement.' + (personneRef.typeOrganisme ?? 'null')">{{
+              { null: '', CAF: 'CAF', MSA: 'MSA' }[personneRef.typeOrganisme ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.numInterneTiers">Num Interne Tiers</span></dt>
+          <dd>
+            <span>{{ personneRef.numInterneTiers }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.numTiers">Num Tiers</span></dt>
+          <dd>
+            <span>{{ personneRef.numTiers }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.rangFonctionTiers">Rang Fonction Tiers</span></dt>
+          <dd>
+            <span>{{ personneRef.rangFonctionTiers }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.dtdSitfam">Dtd Sitfam</span></dt>
+          <dd>
+            <span>{{ personneRef.dtdSitfam | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.cdSitfam">Cd Sitfam</span></dt>
+          <dd>
+            <span>{{ personneRef.cdSitfam }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.cdNationalite">Cd Nationalite</span></dt>
+          <dd>
+            <span>{{ personneRef.cdNationalite }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ personneRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ personneRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.personne.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ personneRef.numMaj }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/personne', personneRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

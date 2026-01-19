@@ -1,0 +1,142 @@
+<div>
+  <h2 id="page-heading" data-cy="EcheancierMoisCreanceHeading">
+    <span jhiTranslate="novaApp.echeancierMoisCreance.home.title">Echeancier Mois Creances</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.echeancierMoisCreance.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-echeancier-mois-creance"
+        [routerLink]="['/echeancier-mois-creance/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.echeancierMoisCreance.home.createLabel">Create a new Echeancier Mois Creance</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (echeancierMoisCreances().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.echeancierMoisCreance.home.notFound">No Echeancier Mois Creances found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montantAttendu">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMoisCreance.montantAttendu">Montant Attendu</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMoisCreance.userCreation">User Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMoisCreance.timeCreation">Time Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="echeancierMois.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.echeancierMoisCreance.echeancierMois">Echeancier Mois</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (echeancierMoisCreance of echeancierMoisCreances(); track trackId(echeancierMoisCreance)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/echeancier-mois-creance', echeancierMoisCreance.id, 'view']">{{ echeancierMoisCreance.id }}</a>
+              </td>
+              <td>{{ echeancierMoisCreance.montantAttendu }}</td>
+              <td>{{ echeancierMoisCreance.userCreation }}</td>
+              <td>{{ echeancierMoisCreance.timeCreation }}</td>
+              <td>
+                @if (echeancierMoisCreance.echeancierMois) {
+                  <div>
+                    <a [routerLink]="['/echeancier-mois', echeancierMoisCreance.echeancierMois.id, 'view']">{{
+                      echeancierMoisCreance.echeancierMois.id
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/echeancier-mois-creance', echeancierMoisCreance.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/echeancier-mois-creance', echeancierMoisCreance.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(echeancierMoisCreance)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (echeancierMoisCreances().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

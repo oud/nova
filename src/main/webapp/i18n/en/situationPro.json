@@ -1,0 +1,35 @@
+{
+  "novaApp": {
+    "situationPro": {
+      "home": {
+        "title": "Situation Pros",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Situation Pro",
+        "createOrEditLabel": "Create or edit a Situation Pro",
+        "notFound": "No Situation Pros found"
+      },
+      "created": "A new Situation Pro is created with identifier {{ param }}",
+      "updated": "A Situation Pro is updated with identifier {{ param }}",
+      "deleted": "A Situation Pro is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Situation Pro {{ id }}?"
+      },
+      "detail": {
+        "title": "Situation Pro"
+      },
+      "id": "ID",
+      "dateDebut": "Date Debut",
+      "dateFin": "Date Fin",
+      "code": "Code",
+      "commentaire": "Commentaire",
+      "idDebiteur": "Id Debiteur",
+      "cdAgent": "Cd Agent",
+      "userCreation": "User Creation",
+      "timeCreation": "Time Creation",
+      "userMaj": "User Maj",
+      "timeMaj": "Time Maj",
+      "numMaj": "Num Maj",
+      "debiteur": "Debiteur"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (titreExecutoire(); as titreExecutoireRef) {
+      <div>
+        <h2 data-cy="titreExecutoireDetailsHeading"><span jhiTranslate="novaApp.titreExecutoire.detail.title">Titre Executoire</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ titreExecutoireRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.titreExecutoire.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ titreExecutoireRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.titreExecutoire.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ titreExecutoireRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.titreExecutoire.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ titreExecutoireRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.titreExecutoire.dossier">Dossier</span></dt>
+          <dd>
+            @if (titreExecutoire()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', titreExecutoire()!.dossier?.id, 'view']">{{ titreExecutoireRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/titre-executoire', titreExecutoireRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

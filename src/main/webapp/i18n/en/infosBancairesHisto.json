@@ -1,0 +1,32 @@
+{
+  "novaApp": {
+    "infosBancairesHisto": {
+      "home": {
+        "title": "Infos Bancaires Histos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Infos Bancaires Histo",
+        "createOrEditLabel": "Create or edit a Infos Bancaires Histo",
+        "notFound": "No Infos Bancaires Histos found"
+      },
+      "created": "A new Infos Bancaires Histo is created with identifier {{ param }}",
+      "updated": "A Infos Bancaires Histo is updated with identifier {{ param }}",
+      "deleted": "A Infos Bancaires Histo is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Infos Bancaires Histo {{ id }}?"
+      },
+      "detail": {
+        "title": "Infos Bancaires Histo"
+      },
+      "id": "ID",
+      "titulaireCompteDebite": "Titulaire Compte Debite",
+      "bic": "Bic",
+      "iban": "Iban",
+      "rumSepa": "Rum Sepa",
+      "dtSignatureSepa": "Dt Signature Sepa",
+      "userCreation": "User Creation",
+      "timeCreation": "Time Creation",
+      "dossier": "Dossier",
+      "personne": "Personne"
+    }
+  }
+}

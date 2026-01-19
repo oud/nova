@@ -1,0 +1,32 @@
+{
+  "novaApp": {
+    "moisSolvabilite": {
+      "home": {
+        "title": "Mois Solvabilites",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Mois Solvabilite",
+        "createOrEditLabel": "Create or edit a Mois Solvabilite",
+        "notFound": "No Mois Solvabilites found"
+      },
+      "created": "A new Mois Solvabilite is created with identifier {{ param }}",
+      "updated": "A Mois Solvabilite is updated with identifier {{ param }}",
+      "deleted": "A Mois Solvabilite is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Mois Solvabilite {{ id }}?"
+      },
+      "detail": {
+        "title": "Mois Solvabilite"
+      },
+      "id": "ID",
+      "mois": "Mois",
+      "codeEtat": "Code Etat",
+      "cdAgent": "Cd Agent",
+      "userCreation": "User Creation",
+      "timeCreation": "Time Creation",
+      "userMaj": "User Maj",
+      "timeMaj": "Time Maj",
+      "numMaj": "Num Maj",
+      "etudeSolvabilite": "Etude Solvabilite"
+    }
+  }
+}

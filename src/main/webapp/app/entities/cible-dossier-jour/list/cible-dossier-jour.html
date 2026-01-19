@@ -1,0 +1,169 @@
+<div>
+  <h2 id="page-heading" data-cy="CibleDossierJourHeading">
+    <span jhiTranslate="novaApp.cibleDossierJour.home.title">Cible Dossier Jours</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.cibleDossierJour.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-cible-dossier-jour"
+        [routerLink]="['/cible-dossier-jour/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.cibleDossierJour.home.createLabel">Create a new Cible Dossier Jour</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (cibleDossierJours().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.cibleDossierJour.home.notFound">No Cible Dossier Jours found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="code">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.cibleDossierJour.code">Code</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.cibleDossierJour.userMaj">User Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="majDate">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.cibleDossierJour.majDate">Maj Date</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.cibleDossierJour.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dossier.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.cibleDossierJour.dossier">Dossier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cibleDossierJour of cibleDossierJours(); track trackId(cibleDossierJour)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/cible-dossier-jour', cibleDossierJour.id, 'view']">{{ cibleDossierJour.id }}</a>
+              </td>
+              <td [jhiTranslate]="'novaApp.CodeCible.' + (cibleDossierJour.code ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    PERIODE_DEF: 'PERIODE_DEF',
+                    VENTIL: 'VENTIL',
+                    CORREC_VENTIL: 'CORREC_VENTIL',
+                    REC_FORCE: 'REC_FORCE',
+                    CLOT_PROC_DETTE: 'CLOT_PROC_DETTE',
+                    SOLVA: 'SOLVA',
+                    ACCORD_DEB: 'ACCORD_DEB',
+                    MOTIF_ETA_DETTE: 'MOTIF_ETA_DETTE',
+                    IMP_PENALITE: 'IMP_PENALITE',
+                    ANN_PENALITE: 'ANN_PENALITE',
+                    REM_PENALITE: 'REM_PENALITE',
+                    ASFR_HORS_HISTO: 'ASFR_HORS_HISTO',
+                    PAS_SOL: 'PAS_SOL',
+                    PAS_INS_DEM: 'PAS_INS_DEM',
+                    PAS_INS_ENC: 'PAS_INS_ENC',
+                  }[cibleDossierJour.code ?? 'null']
+                }}
+              </td>
+              <td>{{ cibleDossierJour.userMaj }}</td>
+              <td>{{ cibleDossierJour.majDate }}</td>
+              <td>{{ cibleDossierJour.numMaj }}</td>
+              <td>
+                @if (cibleDossierJour.dossier) {
+                  <div>
+                    <a [routerLink]="['/dossier', cibleDossierJour.dossier.id, 'view']">{{ cibleDossierJour.dossier.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/cible-dossier-jour', cibleDossierJour.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/cible-dossier-jour', cibleDossierJour.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(cibleDossierJour)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (cibleDossierJours().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

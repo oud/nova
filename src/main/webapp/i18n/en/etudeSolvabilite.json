@@ -1,0 +1,27 @@
+{
+  "novaApp": {
+    "etudeSolvabilite": {
+      "home": {
+        "title": "Etude Solvabilites",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Etude Solvabilite",
+        "createOrEditLabel": "Create or edit a Etude Solvabilite",
+        "notFound": "No Etude Solvabilites found"
+      },
+      "created": "A new Etude Solvabilite is created with identifier {{ param }}",
+      "updated": "A Etude Solvabilite is updated with identifier {{ param }}",
+      "deleted": "A Etude Solvabilite is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Etude Solvabilite {{ id }}?"
+      },
+      "detail": {
+        "title": "Etude Solvabilite"
+      },
+      "id": "ID",
+      "userCreation": "User Creation",
+      "timeCreation": "Time Creation",
+      "mois": "Mois",
+      "dossier": "Dossier"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (historiqueAction(); as historiqueActionRef) {
+      <div>
+        <h2 data-cy="historiqueActionDetailsHeading">
+          <span jhiTranslate="novaApp.historiqueAction.detail.title">Translation missing for novaApp.historiqueAction.detail.title</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.codeOrga">Code Orga</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.codeOrga }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.libelle">Libelle</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.libelle }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.detail">Detail</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.detail }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.valeurAv">Valeur Av</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.valeurAv }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.valeurAp">Valeur Ap</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.valeurAp }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.date">Date</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.date }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.origine">Origine</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.OrigineAction.' + (historiqueActionRef.origine ?? 'null')">{{
+              { null: '', REC: 'REC', EUA: 'EUA', IF: 'IF' }[historiqueActionRef.origine ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.cdAgent">Cd Agent</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.cdAgent }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ historiqueActionRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.dossier">Dossier</span></dt>
+          <dd>
+            @if (historiqueAction()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', historiqueAction()!.dossier?.id, 'view']">{{ historiqueActionRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="novaApp.historiqueAction.demarche">Demarche</span></dt>
+          <dd>
+            @if (historiqueAction()!.demarche) {
+              <div>
+                <a [routerLink]="['/demarche', historiqueAction()!.demarche?.id, 'view']">{{ historiqueActionRef.demarche?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/historique-action', historiqueActionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

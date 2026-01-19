@@ -1,0 +1,229 @@
+<div>
+  <h2 id="page-heading" data-cy="StatutDossierHeading">
+    <span jhiTranslate="novaApp.statutDossier.home.title">Statut Dossiers</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.statutDossier.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-statut-dossier"
+        [routerLink]="['/statut-dossier/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.statutDossier.home.createLabel">Create a new Statut Dossier</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (statutDossiers().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.statutDossier.home.notFound">No Statut Dossiers found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateDebut">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.dateDebut">Date Debut</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateFin">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.dateFin">Date Fin</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codeStatut">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.codeStatut">Code Statut</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="motif">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.motif">Motif</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cdAgent">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.cdAgent">Cd Agent</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.userCreation">User Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.timeCreation">Time Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.userMaj">User Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.timeMaj">Time Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dossier.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.statutDossier.dossier">Dossier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (statutDossier of statutDossiers(); track trackId(statutDossier)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/statut-dossier', statutDossier.id, 'view']">{{ statutDossier.id }}</a>
+              </td>
+              <td>{{ statutDossier.dateDebut }}</td>
+              <td>{{ statutDossier.dateFin }}</td>
+              <td [jhiTranslate]="'novaApp.DossierStatut.' + (statutDossier.codeStatut ?? 'null')">
+                {{
+                  { null: '', INI: 'INI', TRT: 'TRT', ATT: 'ATT', ENC: 'ENC', SUS: 'SUS', CLO: 'CLO', SOMMEIL: 'SOMMEIL' }[
+                    statutDossier.codeStatut ?? 'null'
+                  ]
+                }}
+              </td>
+              <td [jhiTranslate]="'novaApp.StatutDossierMotif.' + (statutDossier.motif ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    INSOLVABILITE: 'INSOLVABILITE',
+                    IMP_ABS: 'IMP_ABS',
+                    DECES: 'DECES',
+                    DETTE_SOLDEE: 'DETTE_SOLDEE',
+                    DETTE_PRESCRITE: 'DETTE_PRESCRITE',
+                    FDS_INSAISIS: 'FDS_INSAISIS',
+                    ABDN_CREANCIER: 'ABDN_CREANCIER',
+                    ABSENCE_REPONSE: 'ABSENCE_REPONSE',
+                    ERREUR_CAF: 'ERREUR_CAF',
+                    MED_FAM: 'MED_FAM',
+                    REV_PA_EN_COURS: 'REV_PA_EN_COURS',
+                    PALIER_PA: 'PALIER_PA',
+                    ECHEANCIER: 'ECHEANCIER',
+                    PALIER_ATRAITER: 'PALIER_ATRAITER',
+                    REOUVERTURE: 'REOUVERTURE',
+                    CLO_SYS_ANT: 'CLO_SYS_ANT',
+                    IF_ACTIVE: 'IF_ACTIVE',
+                    PENALITE: 'PENALITE',
+                    DEFAIL_TECHNIQ: 'DEFAIL_TECHNIQ',
+                    CLO_PRO_MANU: 'CLO_PRO_MANU',
+                    VERS_SUP_DUES: 'VERS_SUP_DUES',
+                    CHT_COUPLE_ISO: 'CHT_COUPLE_ISO',
+                    CHT_ISO_COUPLE: 'CHT_ISO_COUPLE',
+                    ENF_A_CHARGE: 'ENF_A_CHARGE',
+                    ENF_FIN_CHARGE: 'ENF_FIN_CHARGE',
+                    DECES_ENFANT: 'DECES_ENFANT',
+                    DEPART_ENFANT: 'DEPART_ENFANT',
+                    DECES_CREANCIER: 'DECES_CREANCIER',
+                    DECES_DEBITEUR: 'DECES_DEBITEUR',
+                  }[statutDossier.motif ?? 'null']
+                }}
+              </td>
+              <td>{{ statutDossier.cdAgent }}</td>
+              <td>{{ statutDossier.userCreation }}</td>
+              <td>{{ statutDossier.timeCreation }}</td>
+              <td>{{ statutDossier.userMaj }}</td>
+              <td>{{ statutDossier.timeMaj }}</td>
+              <td>{{ statutDossier.numMaj }}</td>
+              <td>
+                @if (statutDossier.dossier) {
+                  <div>
+                    <a [routerLink]="['/dossier', statutDossier.dossier.id, 'view']">{{ statutDossier.dossier.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/statut-dossier', statutDossier.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/statut-dossier', statutDossier.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(statutDossier)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (statutDossiers().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

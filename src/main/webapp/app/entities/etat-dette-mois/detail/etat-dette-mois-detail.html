@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (etatDetteMois(); as etatDetteMoisRef) {
+      <div>
+        <h2 data-cy="etatDetteMoisDetailsHeading"><span jhiTranslate="novaApp.etatDetteMois.detail.title">Etat Dette Mois</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ etatDetteMoisRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.mois">Mois</span></dt>
+          <dd>
+            <span>{{ etatDetteMoisRef.mois | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.montantPADu">Montant PA Du</span></dt>
+          <dd>
+            <span>{{ etatDetteMoisRef.montantPADu }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.montantPAVerse">Montant PA Verse</span></dt>
+          <dd>
+            <span>{{ etatDetteMoisRef.montantPAVerse }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.montantASFR">Montant ASFR</span></dt>
+          <dd>
+            <span>{{ etatDetteMoisRef.montantASFR }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.asfrSaisie">Asfr Saisie</span></dt>
+          <dd>
+            <span>{{ etatDetteMoisRef.asfrSaisie }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ etatDetteMoisRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ etatDetteMoisRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ etatDetteMoisRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.echeancier">Echeancier</span></dt>
+          <dd>
+            @if (etatDetteMois()!.echeancier) {
+              <div>
+                <a [routerLink]="['/echeancier', etatDetteMois()!.echeancier?.id, 'view']">{{ etatDetteMoisRef.echeancier?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="novaApp.etatDetteMois.dossier">Dossier</span></dt>
+          <dd>
+            @if (etatDetteMois()!.dossier) {
+              <div>
+                <a [routerLink]="['/dossier', etatDetteMois()!.dossier?.id, 'view']">{{ etatDetteMoisRef.dossier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/etat-dette-mois', etatDetteMoisRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

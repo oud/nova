@@ -1,0 +1,17 @@
+{
+  "novaApp": {
+    "ProcedureStatut": {
+      "null": "",
+      "A_INITIALISER": "A_INITIALISER",
+      "INITIALISE": "INITIALISE",
+      "ATT_PAIEMENT": "ATT_PAIEMENT",
+      "EN_COURS": "EN_COURS",
+      "A_TRAITER": "A_TRAITER",
+      "DEFAILLANCE": "DEFAILLANCE",
+      "SUSPENDU": "SUSPENDU",
+      "A_CLOTURER": "A_CLOTURER",
+      "CLOTURE": "CLOTURE",
+      "DELAI_DEPASSE": "DELAI_DEPASSE"
+    }
+  }
+}

@@ -1,0 +1,290 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-dossier-heading" data-cy="DossierCreateUpdateHeading" jhiTranslate="novaApp.dossier.home.createOrEditLabel">
+        Create or edit a Dossier
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="novaApp.dossier.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numDossierNor" jhiTranslate="novaApp.dossier.numDossierNor">Num Dossier Nor</label>
+          <input
+            type="text"
+            class="form-control"
+            name="numDossierNor"
+            id="field_numDossierNor"
+            data-cy="numDossierNor"
+            formControlName="numDossierNor"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numeroDossierGAIA" jhiTranslate="novaApp.dossier.numeroDossierGAIA"
+            >Numero Dossier GAIA</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="numeroDossierGAIA"
+            id="field_numeroDossierGAIA"
+            data-cy="numeroDossierGAIA"
+            formControlName="numeroDossierGAIA"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_identifiantGAIA" jhiTranslate="novaApp.dossier.identifiantGAIA">Identifiant GAIA</label>
+          <input
+            type="number"
+            class="form-control"
+            name="identifiantGAIA"
+            id="field_identifiantGAIA"
+            data-cy="identifiantGAIA"
+            formControlName="identifiantGAIA"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateReceptionNor" jhiTranslate="novaApp.dossier.dateReceptionNor">Date Reception Nor</label>
+          <div class="input-group">
+            <input
+              id="field_dateReceptionNor"
+              data-cy="dateReceptionNor"
+              type="text"
+              class="form-control"
+              name="dateReceptionNor"
+              ngbDatepicker
+              #dateReceptionNorDp="ngbDatepicker"
+              formControlName="dateReceptionNor"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateReceptionNorDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateCreation" jhiTranslate="novaApp.dossier.dateCreation">Date Creation</label>
+          <div class="input-group">
+            <input
+              id="field_dateCreation"
+              data-cy="dateCreation"
+              type="text"
+              class="form-control"
+              name="dateCreation"
+              ngbDatepicker
+              #dateCreationDp="ngbDatepicker"
+              formControlName="dateCreation"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateCreationDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateTraitement" jhiTranslate="novaApp.dossier.dateTraitement">Date Traitement</label>
+          <div class="input-group">
+            <input
+              id="field_dateTraitement"
+              data-cy="dateTraitement"
+              type="text"
+              class="form-control"
+              name="dateTraitement"
+              ngbDatepicker
+              #dateTraitementDp="ngbDatepicker"
+              formControlName="dateTraitement"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateTraitementDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_validationDateNor" jhiTranslate="novaApp.dossier.validationDateNor"
+            >Validation Date Nor</label
+          >
+          <input
+            type="time"
+            class="form-control"
+            name="validationDateNor"
+            id="field_validationDateNor"
+            data-cy="validationDateNor"
+            formControlName="validationDateNor"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_codeOrga" jhiTranslate="novaApp.dossier.codeOrga">Code Orga</label>
+          <input type="text" class="form-control" name="codeOrga" id="field_codeOrga" data-cy="codeOrga" formControlName="codeOrga" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dosVerrou" jhiTranslate="novaApp.dossier.dosVerrou">Dos Verrou</label>
+          <input type="text" class="form-control" name="dosVerrou" id="field_dosVerrou" data-cy="dosVerrou" formControlName="dosVerrou" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dateVerrou" jhiTranslate="novaApp.dossier.dateVerrou">Date Verrou</label>
+          <div class="input-group">
+            <input
+              id="field_dateVerrou"
+              data-cy="dateVerrou"
+              type="text"
+              class="form-control"
+              name="dateVerrou"
+              ngbDatepicker
+              #dateVerrouDp="ngbDatepicker"
+              formControlName="dateVerrou"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dateVerrouDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dosEnAttente" jhiTranslate="novaApp.dossier.dosEnAttente">Dos En Attente</label>
+          <input
+            type="text"
+            class="form-control"
+            name="dosEnAttente"
+            id="field_dosEnAttente"
+            data-cy="dosEnAttente"
+            formControlName="dosEnAttente"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_attentePA" jhiTranslate="novaApp.dossier.attentePA">Attente PA</label>
+          <input type="checkbox" class="form-check" name="attentePA" id="field_attentePA" data-cy="attentePA" formControlName="attentePA" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_teRetroactif" jhiTranslate="novaApp.dossier.teRetroactif">Te Retroactif</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="teRetroactif"
+            id="field_teRetroactif"
+            data-cy="teRetroactif"
+            formControlName="teRetroactif"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cdAgent" jhiTranslate="novaApp.dossier.cdAgent">Cd Agent</label>
+          <input type="text" class="form-control" name="cdAgent" id="field_cdAgent" data-cy="cdAgent" formControlName="cdAgent" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userCreation" jhiTranslate="novaApp.dossier.userCreation">User Creation</label>
+          <input
+            type="text"
+            class="form-control"
+            name="userCreation"
+            id="field_userCreation"
+            data-cy="userCreation"
+            formControlName="userCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeCreation" jhiTranslate="novaApp.dossier.timeCreation">Time Creation</label>
+          <input
+            type="time"
+            class="form-control"
+            name="timeCreation"
+            id="field_timeCreation"
+            data-cy="timeCreation"
+            formControlName="timeCreation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userMaj" jhiTranslate="novaApp.dossier.userMaj">User Maj</label>
+          <input type="text" class="form-control" name="userMaj" id="field_userMaj" data-cy="userMaj" formControlName="userMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeMaj" jhiTranslate="novaApp.dossier.timeMaj">Time Maj</label>
+          <input type="time" class="form-control" name="timeMaj" id="field_timeMaj" data-cy="timeMaj" formControlName="timeMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_numMaj" jhiTranslate="novaApp.dossier.numMaj">Num Maj</label>
+          <input type="number" class="form-control" name="numMaj" id="field_numMaj" data-cy="numMaj" formControlName="numMaj" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_verification" jhiTranslate="novaApp.dossier.verification">Verification</label>
+          <select
+            class="form-control"
+            id="field_verification"
+            data-cy="verification"
+            name="verification"
+            formControlName="verification"
+            [compareWith]="compareVerification"
+          >
+            <option [ngValue]="null"></option>
+            @for (verificationOption of verificationsCollection(); track $index) {
+              <option [ngValue]="verificationOption">{{ verificationOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_debiteur" jhiTranslate="novaApp.dossier.debiteur">Debiteur</label>
+          <select
+            class="form-control"
+            id="field_debiteur"
+            data-cy="debiteur"
+            name="debiteur"
+            formControlName="debiteur"
+            [compareWith]="comparePersonne"
+          >
+            <option [ngValue]="null"></option>
+            @for (personneOption of personnesSharedCollection(); track $index) {
+              <option [ngValue]="personneOption">{{ personneOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_creancier" jhiTranslate="novaApp.dossier.creancier">Creancier</label>
+          <select
+            class="form-control"
+            id="field_creancier"
+            data-cy="creancier"
+            name="creancier"
+            formControlName="creancier"
+            [compareWith]="comparePersonne"
+          >
+            <option [ngValue]="null"></option>
+            @for (personneOption of personnesSharedCollection(); track $index) {
+              <option [ngValue]="personneOption">{{ personneOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

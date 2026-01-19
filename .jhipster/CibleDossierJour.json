@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095838"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "code",
+      "fieldType": "CodeCible",
+      "fieldValues": "PERIODE_DEF,VENTIL,CORREC_VENTIL,REC_FORCE,CLOT_PROC_DETTE,SOLVA,ACCORD_DEB,MOTIF_ETA_DETTE,IMP_PENALITE,ANN_PENALITE,REM_PENALITE,ASFR_HORS_HISTO,PAS_SOL,PAS_INS_DEM,PAS_INS_ENC"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "majDate",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "CibleDossierJour",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

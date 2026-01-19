@@ -1,0 +1,130 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (dossier(); as dossierRef) {
+      <div>
+        <h2 data-cy="dossierDetailsHeading"><span jhiTranslate="novaApp.dossier.detail.title">Dossier</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ dossierRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.numDossierNor">Num Dossier Nor</span></dt>
+          <dd>
+            <span>{{ dossierRef.numDossierNor }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.numeroDossierGAIA">Numero Dossier GAIA</span></dt>
+          <dd>
+            <span>{{ dossierRef.numeroDossierGAIA }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.identifiantGAIA">Identifiant GAIA</span></dt>
+          <dd>
+            <span>{{ dossierRef.identifiantGAIA }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.dateReceptionNor">Date Reception Nor</span></dt>
+          <dd>
+            <span>{{ dossierRef.dateReceptionNor | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.dateCreation">Date Creation</span></dt>
+          <dd>
+            <span>{{ dossierRef.dateCreation | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.dateTraitement">Date Traitement</span></dt>
+          <dd>
+            <span>{{ dossierRef.dateTraitement | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.validationDateNor">Validation Date Nor</span></dt>
+          <dd>
+            <span>{{ dossierRef.validationDateNor }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.codeOrga">Code Orga</span></dt>
+          <dd>
+            <span>{{ dossierRef.codeOrga }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.dosVerrou">Dos Verrou</span></dt>
+          <dd>
+            <span>{{ dossierRef.dosVerrou }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.dateVerrou">Date Verrou</span></dt>
+          <dd>
+            <span>{{ dossierRef.dateVerrou | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.dosEnAttente">Dos En Attente</span></dt>
+          <dd>
+            <span>{{ dossierRef.dosEnAttente }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.attentePA">Attente PA</span></dt>
+          <dd>
+            <span>{{ dossierRef.attentePA }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.teRetroactif">Te Retroactif</span></dt>
+          <dd>
+            <span>{{ dossierRef.teRetroactif }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.cdAgent">Cd Agent</span></dt>
+          <dd>
+            <span>{{ dossierRef.cdAgent }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.userCreation">User Creation</span></dt>
+          <dd>
+            <span>{{ dossierRef.userCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.timeCreation">Time Creation</span></dt>
+          <dd>
+            <span>{{ dossierRef.timeCreation }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ dossierRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ dossierRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ dossierRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.verification">Verification</span></dt>
+          <dd>
+            @if (dossier()!.verification) {
+              <div>
+                <a [routerLink]="['/verification', dossier()!.verification?.id, 'view']">{{ dossierRef.verification?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.debiteur">Debiteur</span></dt>
+          <dd>
+            @if (dossier()!.debiteur) {
+              <div>
+                <a [routerLink]="['/personne', dossier()!.debiteur?.id, 'view']">{{ dossierRef.debiteur?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="novaApp.dossier.creancier">Creancier</span></dt>
+          <dd>
+            @if (dossier()!.creancier) {
+              <div>
+                <a [routerLink]="['/personne', dossier()!.creancier?.id, 'view']">{{ dossierRef.creancier?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/dossier', dossierRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

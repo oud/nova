@@ -1,0 +1,97 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095828"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "mtImplante",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "mtRemise",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "solde",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "dtPenalite",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dtLimite",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dtRecours",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "motifRemise",
+      "fieldType": "CodeMotifRemisePenalite",
+      "fieldValues": "BONNE_FOI_DEB,RESS_INSUFF,ABS_ELE_REELS"
+    },
+    {
+      "fieldName": "commentaireRemise",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "dtDecisionRemise",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "accordRemise",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "dtAnnulation",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "motifAnnulation",
+      "fieldType": "CodeMotifAnnulationPenalite",
+      "fieldValues": "ABDN_CREANCE,ERREUR_CAF,COURRIER_PND,PAIEMENT_IF8J,DECES_DEBITEUR,DECES_ENFANT,DISPARITION,BASCULE_NSF"
+    },
+    {
+      "fieldName": "commentaireAnnulation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "dtAnnulationRemise",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "cdAgent",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Penalite",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

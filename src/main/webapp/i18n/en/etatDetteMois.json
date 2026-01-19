@@ -1,0 +1,33 @@
+{
+  "novaApp": {
+    "etatDetteMois": {
+      "home": {
+        "title": "Etat Dette Mois",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Etat Dette Mois",
+        "createOrEditLabel": "Create or edit a Etat Dette Mois",
+        "notFound": "No Etat Dette Mois found"
+      },
+      "created": "A new Etat Dette Mois is created with identifier {{ param }}",
+      "updated": "A Etat Dette Mois is updated with identifier {{ param }}",
+      "deleted": "A Etat Dette Mois is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Etat Dette Mois {{ id }}?"
+      },
+      "detail": {
+        "title": "Etat Dette Mois"
+      },
+      "id": "ID",
+      "mois": "Mois",
+      "montantPADu": "Montant PA Du",
+      "montantPAVerse": "Montant PA Verse",
+      "montantASFR": "Montant ASFR",
+      "asfrSaisie": "Asfr Saisie",
+      "userMaj": "User Maj",
+      "timeMaj": "Time Maj",
+      "numMaj": "Num Maj",
+      "echeancier": "Echeancier",
+      "dossier": "Dossier"
+    }
+  }
+}

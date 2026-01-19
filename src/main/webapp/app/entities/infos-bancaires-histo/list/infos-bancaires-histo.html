@@ -1,0 +1,185 @@
+<div>
+  <h2 id="page-heading" data-cy="InfosBancairesHistoHeading">
+    <span jhiTranslate="novaApp.infosBancairesHisto.home.title">Infos Bancaires Histos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.infosBancairesHisto.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-infos-bancaires-histo"
+        [routerLink]="['/infos-bancaires-histo/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.infosBancairesHisto.home.createLabel">Create a new Infos Bancaires Histo</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (infosBancairesHistos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.infosBancairesHisto.home.notFound">No Infos Bancaires Histos found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="titulaireCompteDebite">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.infosBancairesHisto.titulaireCompteDebite">Titulaire Compte Debite</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="bic">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.infosBancairesHisto.bic">Bic</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="iban">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.infosBancairesHisto.iban">Iban</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rumSepa">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.infosBancairesHisto.rumSepa">Rum Sepa</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dtSignatureSepa">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.infosBancairesHisto.dtSignatureSepa">Dt Signature Sepa</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.infosBancairesHisto.userCreation">User Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeCreation">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.infosBancairesHisto.timeCreation">Time Creation</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dossier.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.infosBancairesHisto.dossier">Dossier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="personne.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.infosBancairesHisto.personne">Personne</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (infosBancairesHisto of infosBancairesHistos(); track trackId(infosBancairesHisto)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/infos-bancaires-histo', infosBancairesHisto.id, 'view']">{{ infosBancairesHisto.id }}</a>
+              </td>
+              <td>{{ infosBancairesHisto.titulaireCompteDebite }}</td>
+              <td>{{ infosBancairesHisto.bic }}</td>
+              <td>{{ infosBancairesHisto.iban }}</td>
+              <td>{{ infosBancairesHisto.rumSepa }}</td>
+              <td>{{ infosBancairesHisto.dtSignatureSepa | formatMediumDate }}</td>
+              <td>{{ infosBancairesHisto.userCreation }}</td>
+              <td>{{ infosBancairesHisto.timeCreation }}</td>
+              <td>
+                @if (infosBancairesHisto.dossier) {
+                  <div>
+                    <a [routerLink]="['/dossier', infosBancairesHisto.dossier.id, 'view']">{{ infosBancairesHisto.dossier.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (infosBancairesHisto.personne) {
+                  <div>
+                    <a [routerLink]="['/personne', infosBancairesHisto.personne.id, 'view']">{{ infosBancairesHisto.personne.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/infos-bancaires-histo', infosBancairesHisto.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/infos-bancaires-histo', infosBancairesHisto.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(infosBancairesHisto)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (infosBancairesHistos().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

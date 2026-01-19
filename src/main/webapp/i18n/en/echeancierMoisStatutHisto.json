@@ -1,0 +1,25 @@
+{
+  "novaApp": {
+    "echeancierMoisStatutHisto": {
+      "home": {
+        "title": "Echeancier Mois Statut Histos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Echeancier Mois Statut Histo",
+        "createOrEditLabel": "Create or edit a Echeancier Mois Statut Histo",
+        "notFound": "No Echeancier Mois Statut Histos found"
+      },
+      "created": "A new Echeancier Mois Statut Histo is created with identifier {{ param }}",
+      "updated": "A Echeancier Mois Statut Histo is updated with identifier {{ param }}",
+      "deleted": "A Echeancier Mois Statut Histo is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Echeancier Mois Statut Histo {{ id }}?"
+      },
+      "detail": {
+        "title": "Echeancier Mois Statut Histo"
+      },
+      "id": "ID",
+      "cdStatut": "Cd Statut",
+      "userCreation": "User Creation"
+    }
+  }
+}

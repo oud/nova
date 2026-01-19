@@ -1,0 +1,64 @@
+{
+  "annotations": {
+    "changelogDate": "20260119095833"
+  },
+  "applications": ["*"],
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "date",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "numero",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "origine",
+      "fieldType": "OrigineDemarche",
+      "fieldValues": "DEFAILLANCE,ARRIERE,IF_IMPAYES,ECHEC,IF_SEULE"
+    },
+    {
+      "fieldName": "statut",
+      "fieldType": "DemarcheStatut",
+      "fieldValues": "INITIAL,EN_ATTENTE,APPROUVE,A_VERIFIER,A_TRAITER,POUR_MSA,REFUSE,A_SAISIR,POUR_NSF"
+    },
+    {
+      "fieldName": "cdAgent",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userCreation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeCreation",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "userMaj",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeMaj",
+      "fieldType": "LocalTime"
+    },
+    {
+      "fieldName": "numMaj",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Demarche",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "dossier",
+      "relationshipName": "dossier",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

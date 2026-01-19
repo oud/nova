@@ -1,0 +1,132 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (echeancier(); as echeancierRef) {
+      <div>
+        <h2 data-cy="echeancierDetailsHeading"><span jhiTranslate="novaApp.echeancier.detail.title">Echeancier</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ echeancierRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.montantRAV">Montant RAV</span></dt>
+          <dd>
+            <span>{{ echeancierRef.montantRAV }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.montantPenalite">Montant Penalite</span></dt>
+          <dd>
+            <span>{{ echeancierRef.montantPenalite }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.montantRFG">Montant RFG</span></dt>
+          <dd>
+            <span>{{ echeancierRef.montantRFG }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.codeMotif">Code Motif</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.MotifDette.' + (echeancierRef.codeMotif ?? 'null')">{{
+              {
+                null: '',
+                NOUVEAU_TE: 'NOUVEAU_TE',
+                PA_VERSEE: 'PA_VERSEE',
+                FIN_DE_PA_ENF: 'FIN_DE_PA_ENF',
+                INSOLVABILITE: 'INSOLVABILITE',
+                REGUL_CPT: 'REGUL_CPT',
+                DEFAUT_PAI: 'DEFAUT_PAI',
+                MODIF_SOLVA: 'MODIF_SOLVA',
+                DECES_ENF: 'DECES_ENF',
+                DECES_CRE: 'DECES_CRE',
+                CHGT_SITFAM: 'CHGT_SITFAM',
+                CHGT_SITENF: 'CHGT_SITENF',
+                PENALITE_PROC: 'PENALITE_PROC',
+                ANN_PENALITE: 'ANN_PENALITE',
+                AUCUN: 'AUCUN',
+                CONSTAT_SOLVA: 'CONSTAT_SOLVA',
+                TE_RETROACTIF: 'TE_RETROACTIF',
+                MAINT_DEF_AMIAB: 'MAINT_DEF_AMIAB',
+                DEF_AVANT_IF: 'DEF_AVANT_IF',
+                SIGNALT_IMPAYES: 'SIGNALT_IMPAYES',
+                AUTRE_MOTIF: 'AUTRE_MOTIF',
+                PENALITE_SEULE: 'PENALITE_SEULE',
+                AJOUT_ENFANT: 'AJOUT_ENFANT',
+              }[echeancierRef.codeMotif ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.typeRemboursement">Type Remboursement</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.TypeRemboursement.' + (echeancierRef.typeRemboursement ?? 'null')">{{
+              { null: '', INTEGRAL: 'INTEGRAL', MENSUEL: 'MENSUEL', HORS_DECRET: 'HORS_DECRET' }[echeancierRef.typeRemboursement ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.codeMotifHorsDecret">Code Motif Hors Decret</span></dt>
+          <dd>
+            <span [jhiTranslate]="'novaApp.CodeMotifHorsDecret.' + (echeancierRef.codeMotifHorsDecret ?? 'null')">{{
+              { null: '', MOTIF_1: 'MOTIF_1', MOTIF_2: 'MOTIF_2', MOTIF_3: 'MOTIF_3' }[echeancierRef.codeMotifHorsDecret ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.premierVersement">Premier Versement</span></dt>
+          <dd>
+            <span>{{ echeancierRef.premierVersement }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.detteSupBMAF">Dette Sup BMAF</span></dt>
+          <dd>
+            <span>{{ echeancierRef.detteSupBMAF }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.timeCreationEcheancier">Time Creation Echeancier</span></dt>
+          <dd>
+            <span>{{ echeancierRef.timeCreationEcheancier }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.userMaj">User Maj</span></dt>
+          <dd>
+            <span>{{ echeancierRef.userMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.timeMaj">Time Maj</span></dt>
+          <dd>
+            <span>{{ echeancierRef.timeMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.numMaj">Num Maj</span></dt>
+          <dd>
+            <span>{{ echeancierRef.numMaj }}</span>
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.penalite">Penalite</span></dt>
+          <dd>
+            @if (echeancier()!.penalite) {
+              <div>
+                <a [routerLink]="['/penalite', echeancier()!.penalite?.id, 'view']">{{ echeancierRef.penalite?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.etude">Etude</span></dt>
+          <dd>
+            @if (echeancier()!.etude) {
+              <div>
+                <a [routerLink]="['/etude-solvabilite', echeancier()!.etude?.id, 'view']">{{ echeancierRef.etude?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="novaApp.echeancier.procedure">Procedure</span></dt>
+          <dd>
+            @if (echeancier()!.procedure) {
+              <div>
+                <a [routerLink]="['/procedure', echeancier()!.procedure?.id, 'view']">{{ echeancierRef.procedure?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/echeancier', echeancierRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

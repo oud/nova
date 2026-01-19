@@ -1,0 +1,27 @@
+{
+  "novaApp": {
+    "echeancierMoisCreance": {
+      "home": {
+        "title": "Echeancier Mois Creances",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Echeancier Mois Creance",
+        "createOrEditLabel": "Create or edit a Echeancier Mois Creance",
+        "notFound": "No Echeancier Mois Creances found"
+      },
+      "created": "A new Echeancier Mois Creance is created with identifier {{ param }}",
+      "updated": "A Echeancier Mois Creance is updated with identifier {{ param }}",
+      "deleted": "A Echeancier Mois Creance is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Echeancier Mois Creance {{ id }}?"
+      },
+      "detail": {
+        "title": "Echeancier Mois Creance"
+      },
+      "id": "ID",
+      "montantAttendu": "Montant Attendu",
+      "userCreation": "User Creation",
+      "timeCreation": "Time Creation",
+      "echeancierMois": "Echeancier Mois"
+    }
+  }
+}

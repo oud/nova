@@ -1,0 +1,186 @@
+<div>
+  <h2 id="page-heading" data-cy="ProcedureHeading">
+    <span jhiTranslate="novaApp.procedure.home.title">Procedures</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined" />
+        <span jhiTranslate="novaApp.procedure.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-procedure"
+        [routerLink]="['/procedure/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="novaApp.procedure.home.createLabel">Create a new Procedure</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (procedures().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="novaApp.procedure.home.notFound">No Procedures found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rang">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.procedure.rang">Rang</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nature">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.procedure.nature">Nature</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateInit">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.procedure.dateInit">Date Init</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateSusp">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.procedure.dateSusp">Date Susp</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dateCloture">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.procedure.dateCloture">Date Cloture</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.procedure.userMaj">User Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.procedure.timeMaj">Time Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numMaj">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.procedure.numMaj">Num Maj</span>
+
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dossier.id">
+              <div class="d-flex">
+                <span jhiTranslate="novaApp.procedure.dossier">Dossier</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (procedure of procedures(); track trackId(procedure)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/procedure', procedure.id, 'view']">{{ procedure.id }}</a>
+              </td>
+              <td>{{ procedure.rang }}</td>
+              <td [jhiTranslate]="'novaApp.ProcedureNature.' + (procedure.nature ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    PROC_AMIABLE: 'PROC_AMIABLE',
+                    PAIEMENT_DIRECT: 'PAIEMENT_DIRECT',
+                    SAISIE_REMU: 'SAISIE_REMU',
+                    RCV_PUBLIC: 'RCV_PUBLIC',
+                    SAISIE_PRESTA: 'SAISIE_PRESTA',
+                    PROC_JEX: 'PROC_JEX',
+                    MIN_AFF_ETR: 'MIN_AFF_ETR',
+                    MIN_JUSTICE: 'MIN_JUSTICE',
+                  }[procedure.nature ?? 'null']
+                }}
+              </td>
+              <td>{{ procedure.dateInit | formatMediumDate }}</td>
+              <td>{{ procedure.dateSusp | formatMediumDate }}</td>
+              <td>{{ procedure.dateCloture | formatMediumDate }}</td>
+              <td>{{ procedure.userMaj }}</td>
+              <td>{{ procedure.timeMaj }}</td>
+              <td>{{ procedure.numMaj }}</td>
+              <td>
+                @if (procedure.dossier) {
+                  <div>
+                    <a [routerLink]="['/dossier', procedure.dossier.id, 'view']">{{ procedure.dossier.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/procedure', procedure.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/procedure', procedure.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(procedure)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (procedures().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>
